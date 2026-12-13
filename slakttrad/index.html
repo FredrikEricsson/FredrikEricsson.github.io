@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fredriks släktträd</title>
+<meta name="claude:search" content="Ett släktträd över sex generationer i Södermanland, med en översikt och en antavla per gren där man växlar med flikar. Varje uppgift har länkar till källposten i folkräkningar och hembygdsforskning så att den går att kontrollera, och yrkena förklaras kort. Ser ut som en klassisk antavla på vit grund med skogsgrönt huvudband.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a15);--ink:light-dark(#14201a,#e8efe9);--soft:light-dark(#4d5c54,#a9b8ae);--pine:light-dark(#1f4d3a,#163a2c);--card:light-dark(#f3f6f3,#18261f);--line:light-dark(#9db3a5,#3f5a4b);--red:light-dark(#b0322a,#e2665c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--pine);color:#f2f6f2}
+header h1{font-size:clamp(34px,5vw,52px)}
+header p{margin:.6em 0 0;max-width:62ch;color:#cfe0d4}
+header .meta{font-size:14px;color:#b5cbbd;margin-top:1em}
+</style>
+<header class="band"><div class="wrap">
+  <h1>Fredriks släktträd</h1>
+  <p>Pappas sida, sex generationer bakåt i Sörmland: från Per Olof i Nyköping till smeder, torpare och statare i Tunaberg, Björnlunda och Gåsinge. Överst en översikt, sedan en antavla per gren. Varje person har länkar till källorna.</p>
+  <p class="meta">Påbörjat 12 december 2026 · Källor: Riksarkivets folkräkningar 1880–1930, kyrkböcker från Tunaberg, Björnlunda och Dunker och hembygdsforskning om Halla</p>
+</div></header>
+
+<style>
+.treeband{padding-top:28px}
+.tr{display:flex;align-items:center}
+.par{position:relative;display:flex;flex-direction:column;gap:10px;margin-left:16px;padding-left:18px}
+.par::before{content:"";position:absolute;left:0;top:25%;bottom:25%;border:2px solid var(--line);border-right:0;border-radius:8px 0 0 8px;width:8px}
+.par::after{content:"";position:absolute;left:-16px;top:50%;width:16px;border-top:2px solid var(--line)}
+.nd{flex:none;width:184px;display:block;text-align:left;font:inherit;color:inherit;text-decoration:none;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px 11px;min-height:58px}
+a.nd:hover,a.nd:focus-visible,button.nd:hover,button.nd:focus-visible{border-color:var(--pine);outline:2px solid var(--pine);outline-offset:1px;cursor:pointer}
+.nd small{display:block;font-size:11.5px;font-weight:600;color:var(--red)}
+.nd b{display:block;font-family:Spectral,Georgia,serif;font-size:16px;line-height:1.2}
+.nd span{display:block;font-size:12.5px;color:var(--soft);margin-top:2px}
+.nd em{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--pine);margin-top:3px}
+.nd.root em,.nd.head.on em{color:#f2f6f2}
+.big .nd em{font-size:11px;margin-top:1px}
+.nd.none{border-style:dashed;background:transparent;min-height:40px}
+.nd.none b{font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:var(--soft)}
+.nd.root{background:var(--pine);border-color:var(--pine);color:#f2f6f2}.nd.root span,.nd.root small{color:#cfe0d4}
+.nd.head{border-width:2.5px;border-color:var(--pine)}
+.nd.head.on{background:var(--pine);color:#f2f6f2}.nd.head.on span,.nd.head.on small{color:#cfe0d4}
+.modes{display:inline-flex;gap:4px;padding:4px;border:1.5px solid var(--line);border-radius:999px;margin-bottom:22px;background:var(--card)}
+.modes button,.back{font:600 15px Inter,sans-serif;color:var(--ink);background:transparent;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.modes button[aria-selected=true]{background:var(--pine);color:#f2f6f2}
+.back{border:1.5px solid var(--line);padding:10px 16px}
+.back:hover,.modes button:hover{outline:2px solid var(--pine);outline-offset:1px}
+.bigscroll{width:calc(100vw - 40px);max-width:none;margin-left:calc(50% - 50vw + 20px);box-sizing:border-box;max-height:86vh;overflow:auto;border:1.5px solid var(--line);border-radius:12px;padding:14px;background:var(--paper,transparent)}
+.big .par{gap:4px;margin-left:10px;padding-left:12px}
+.big .par::after{left:-10px;width:10px}
+.big .nd{width:162px;min-height:0;padding:5px 9px;border-radius:8px;border-left-width:5px}
+.big .nd small{font-size:10.5px}
+.big .nd b{font-size:14px}
+.big .nd span{font-size:11.5px}
+.big .nd.none{min-height:0;padding:4px 9px}
+.big .nd.none b{font-size:12px}
+.big .g8,.legend .g8{border-left-color:#3d7a5a}.big .g9,.legend .g9{border-left-color:#b5523b}
+.big .g10,.legend .g10{border-left-color:#c9962c}.big .g11,.legend .g11{border-left-color:#4f6fa3}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 12px;font-size:14px}
+.legend span{border-left:5px solid;padding-left:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 6px}
+.tabs button{font:600 15px Inter,sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--pine);border-color:var(--pine);color:#f2f6f2}
+.bdesc{color:var(--soft);font-size:15px;margin:6px 0 14px}
+.hint{font-size:14px;color:var(--soft);margin:12px 0 0}
+h2.sm{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
+</style>
+<section class="band treeband" id="trad"><div class="wrap">
+  <div class="modes" role="tablist" aria-label="Visa">
+    <button role="tab" data-mode="gren" aria-selected="true">Översikt och grenar</button>
+    <button role="tab" data-mode="stort" aria-selected="false">Hela trädet</button>
+  </div>
+  <div id="bigview" hidden>
+    <p class="hint">Alla generationer på en gång, från din pappa till vänster och bakåt åt höger. Färgen visar vilken gren personen hör till. Dra eller scrolla i rutan för att se allt. Klicka på ett namn för detaljer.</p>
+    <div class="legend"><span class="g8">Eriksson</span><span class="g9">Mod</span><span class="g10">Larsson</span><span class="g11">Axelsson</span></div>
+    <div class="scroll bigscroll"><div id="big" class="big"></div></div>
+    <p class="hint"><button class="back" data-mode="gren">← Tillbaka till översikt och grenar</button></p>
+  </div>
+  <div id="grenview">
+  <h2 class="sm">Översikt</h2>
+  <div class="scroll"><div id="overview"></div></div>
+  <p class="hint">Din pappas föräldrar och farföräldrarnas föräldrar. Varje farförälders förälder är början på en egen gren. Välj gren nedan.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <p class="bdesc" id="bdesc"></p>
+  <div class="scroll"><div id="branch"></div></div>
+  <p class="hint">Klicka på ett namn för källor och detaljer. Streckad ruta betyder att personen inte är hittad ännu.</p>
+  </div>
+</div></section>
+
+<style>
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:20px}
+.person{border-top:3px solid var(--pine);padding:14px 0 6px;scroll-margin-top:24px}
+.person:target{background:var(--card);border-radius:0 0 10px 10px;padding-inline:12px}
+.person h3{font-size:24px}
+.person .life{color:var(--soft);font-size:15px;margin:.3em 0 .6em}
+.person ul{margin:0;padding-left:1.1em}
+.person li{margin:.25em 0}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.src a{font-size:13px;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:5px 10px;min-height:32px;display:inline-flex;align-items:center}
+.src a:hover,.src a:focus-visible{border-color:var(--pine);background:var(--card)}
+.src .oral{font-size:13px;color:var(--soft);padding:5px 0}
+.sib{font-size:14px;color:var(--soft);margin-top:8px}
+.jobs{margin:0 0 .8em;padding:10px 12px;background:var(--card);border-radius:8px;font-size:15px}
+.jobs dt{font-weight:600;color:var(--red)}
+.jobs dt span{font-weight:400;color:var(--soft);font-size:13px}
+.jobs dd{margin:2px 0 8px}
+.jobs dd:last-child{margin-bottom:0}
+.jobs.none{color:var(--soft);font-size:14px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px 28px;margin:18px 0 0}
+.gloss div{border-top:1.5px solid var(--line);padding-top:8px}
+.gloss b{display:block;font-family:Spectral,Georgia,serif;font-size:19px;color:var(--red)}
+h2{font-size:clamp(28px,3.5vw,38px)}
+</style>
+<section class="band" id="personer"><div class="wrap">
+  <h2>Personerna och vad källorna säger</h2>
+  <div class="people" id="people"></div>
+</div></section>
+
+<section class="band" id="yrken" style="padding-top:0"><div class="wrap">
+  <h2>Vad yrkena betyder</h2>
+  <div class="gloss" id="gloss"></div>
+</div></section>
+
+<style>
+.srcband{background:var(--card)}
+.srclist{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.srclist li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:12px 0;border-bottom:1px solid var(--line)}
+.srclist a{font-weight:600}
+.srclist small{color:var(--soft);font-size:14px}
+.note{max-width:70ch;color:var(--soft);font-size:15px;margin-top:16px}
+</style>
+<section class="band srcband" id="kallor"><div class="wrap">
+  <h2>Alla källor</h2>
+  <ul class="srclist" id="srclist"></ul>
+  <p class="note">Folkräkningarna är utdrag ur kyrkböckerna, så de pekar vidare till husförhörslängder och födelseböcker. Riksarkivet visar ibland en robotkontroll första gången en länk öppnas. Uppgifter märkta "muntlig uppgift" kommer från familjen och är ännu inte kontrollerade i arkiven.</p>
+</div></section>
+
+<style>
+.leads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:18px}
+.leads div{border-left:3px solid var(--red);padding:4px 0 4px 14px}
+.leads b{display:block;font-family:Spectral,Georgia,serif;font-size:19px;margin-bottom:4px}
+footer{font-size:14px;color:var(--soft)}
+</style>
+<section class="band" id="spar"><div class="wrap">
+  <h2>Nästa steg i forskningen</h2>
+  <div class="leads">
+    <div><b>Per Olofs födelsepost 1944</b>Födelseboken för Nyköpings Östra (eller Västra) 1944 bekräftar föräldrarna och ger exakta datum.</div>
+    <div><b>Edvin på Fogelstad: bekräftat</b>Julitas församlingsbok visar att Edvin var ladugårdsförman på Fogelstad 1920–1925. Kvar att ta reda på är var familjen bodde 1915–1920. Orten han kom ifrån är svårläst (möjligen Bettna). KvinnSams Fogelstad-arkiv kan ha mer om personalen.</div>
+    <div><b>Tunaberg och Mod-grenen vidare</b>Lilla Torkhult är nu följt till generation 8: torparen Olof Ersson, född 1740, och Maria Nilsdotter, född 1739. Anna Andersdotter flyttade 1822 till Lilla Uttervik som hustru till Anders Andersson, och Anders Ersson föddes på torpet Snickarstugan, vilket bekräftar hans föräldrar. Nästa steg är Maria Eriksdotters födelse 1769 i Lapptorp. I Stora Malm (Väggen och Kårtorp) saknar 1790-talets längder ortsregister, så de gårdarna har inte hittats än. Christina Nilsdotters födelse saknas också.</div>
+    <div><b>Larsson-grenen vidare</b>Eric Olsson på Klöfsta i Kattnäs var bonde, född 1773, och hustrun Stina Larsdotter född 1786. Kattnäs födelsebok börjar först 1814, så deras föräldrar får sökas i grannsocknens böcker. Jonas Ericsson på Holmtorp kom från Flen 1790; en möjlig födelsepost finns men fadersnamnet stämmer inte. Kvar är också Eric Perssons föräldrar (född februari 1812 i "Malma") och att bekräfta Anna Sophias födelse 1828.</div>
+    <div><b>Klöfsta i Tystberga</b>Släktgården Klöfsta N:o 2 kan nu följas från Pehr Andersson på 1790-talet till Anders Gustaf Eriksson på 1890-talet, i fyra generationer. Nästa steg är Pehr Anderssons och Anna Olsdotters ursprung i husförhörslängden 1794–1810, och Carl Olssons födelse i Bogsta 1782. Kvar i Tystberga är också föräldrarna till de tre torparparen Eric Ersson, Pehr Pehrsson och Anders Andersson.</div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Sammanställt med Claude från öppna källor. Uppgifterna gäller så som de står i källorna; stavningen av namn varierar mellan åren.</div></footer>
+
+<script>
+{
+const RA='https://sok.riksarkivet.se/folkrakningar/?Fornamn=';
+const S={
+  f30e:{t:'Folkräkning 1930: Lars Edvin Larsson, Hamrahopen, Bogsta',d:'Ladugårdsförman, gift 1915, inflyttad från Julita 1925. Hushåll: Julia Augusta Axelsson, Alva Gunborg (f. 1915 Björkvik), Julia Kristina Marianne (f. 1926).',u:RA+'Lars%20Edvin&postid=Folk_129625399&tab=post'},
+  f30a:{t:'Folkräkning 1930: Albert Villhelm Eriksson, Tallsäter, Halla',d:'Smed, slöjdare, f. 1884 Tunaberg, gift 1907, inflyttad 1917 från Råby-Rönö. Hushåll: Astrid Eugenia Mod (f. 1889 Runtuna), Holger Lennart (f. 1916 Halla), Majbritt, Karl, Algot, Elis.',u:RA+'Albert&postid=Folk_129616527&tab=post'},
+  f10a:{t:'Folkräkning 1910: Albert Vilhelm Eriksson, Frankhyttan, Tunaberg',d:'Gårdssnickare. Hushåll: Aster (Astrid) Eugenia Mod f. 1889 Runtuna, Algot Vilhelm, Aina Linnéa.',u:RA+'Albert&postid=Folk_121003245&tab=post'},
+  f00a:{t:'Folkräkning 1900: Erik Anderssons hushåll, Frankhyttan, Tunaberg',d:'Erik Andersson f. 1832, statdräng; Klara Matilda Löfgren f. 1845; barnen Anders Gustaf, Klara Vilhelmina, Albert Vilhelm (f. 1884), Axel Konrad.',u:RA+'Albert&postid=Folk_111424521&tab=post'},
+  f00l:{t:'Folkräkning 1900: Karl Erik Larssons hushåll, Gustafsberg, Björnlunda',d:'Karl Erik Larson f. 1857, backstugehjon; Johanna Sofia Erikson f. 1855 Dunker; barnen Elin Viktoria, Lars Edvin (f. 1892), Signe Josefina, Karl Rune.',u:RA+'Lars&postid=Folk_114598764&tab=post'},
+  f00j:{t:'Folkräkning 1900: Axel Teodor Anderssons hushåll, Tryntorpsstugan, Gåsinge',d:'Axel Teodor Andersson f. 1869 Tystberga, torpare; Augusta Sofia Johansson f. 1865 Tystberga; barnen Karl Valdemar, Axelina Sofia, Julia Augusta (f. 1895), Adèle Elisabet, Anna Cecilia.',u:RA+'Julia&postid=Folk_111538983&tab=post'},
+  car:{t:'Hembygdsforskning: Tallsätter (13), Halla',d:'Albert Wilhelm Eriksson, smed vid Ekeby smedja, bodde på Tallsätter från 1917, baptist, död 1935 i lunginflammation. Hustru Astrid Eugenia f. 1889 och barnen.',u:'https://carneck.se/tallsatter-13/'},
+  pet:{t:'Hembygdsforskning: föräldrapetition i Halla 4 december 1920',d:'Underskrift "Albert, Astrid Eriksson Tallsätter".',u:'https://carneck.se/ake-ekstam/'},
+  f80a:{t:'Folkräkning 1880: Erik Anderssons hushåll, Frankhyttan, Tunaberg',d:'Statdräng Erik Andersson f. 1832 och Clara Mathilda Löfgren f. 1845, med barnen Anna Mathilda 1868, Karl Erik 1870, Adolf Fredrik 1875, Anders Gustaf 1877 och Johan Oscar 1879.',u:RA+'Erik&postid=Folk_115364587&tab=post'},
+  f80l:{t:'Folkräkning 1880: Karl Erik Larssons hushåll, Norrby, Björnlunda',d:'Statdräng Karl Erik Larsson f. 1857 och Johanna Sofia Eriksson f. 1855 Dunker, med dottern Selma Sofia f. 1880.',u:RA+'Karl%20Erik&postid=Folk_116684485&tab=post'},
+  f80k:{t:'Folkräkning 1880: Anders Gustaf Erikssons hushåll, Klefsta, Tystberga',d:'Dräng Anders Gustaf Eriksson f. 1839 och Anna Sofia Persdotter f. 1845, med barnen Axel Teodor, Gustaf Alfred 1871 och Augusta Sofia 1873. Axels födelseår är felskrivet som 1860 i registreringen.',u:RA+'Anders%20Gustaf&postid=Folk_115961925&tab=post'},
+  f90k:{t:'Folkräkning 1890: Klefsta, Tystberga',d:'Andersson, Axel Teodor f. 1869 bor hos Anders Gustaf Eriksson, nu hemmansbrukare och gift med Anna Lovisa Törnblom f. Jonsdotter f. 1845 Västerljung (troligen andra hustru), med syskonen Gustaf Alfred, Augusta Sofia och Ida Matilda.',u:RA+'Axel&postid=Folk_100718491&tab=post'},
+  f80s:{t:'Folkräkning 1880: Johan Erik Perssons hushåll, Stora Lötstugan, Tystberga',d:'Torpare Johan Erik Persson f. 1831 och Anna Sofia Andersdotter f. 1839, med barnen Karl Erik 1860, Augusta Sofia 1865, Johan August 1869, Anders Alfred 1872, Erika Matilda 1874, Amanda Maria 1876 och Per Gustaf 1879.',u:RA+'Augusta%20Sofia&postid=Folk_115962853&tab=post'},
+  f90s:{t:'Folkräkning 1890: Stora Lötstugan, Tystberga',d:'Augusta Sofia f. 1865, ogift, bor kvar hos föräldrarna med sonen Karl Valdemar f. 1890, samme Karl Valdemar som 1900 finns i Axel Teodors hushåll.',u:RA+'Augusta%20Sofia&postid=Folk_100719431&tab=post'},
+  hfl80:{t:'Husförhörslängd Tunaberg 1876–1880, sida 125 (Frankhyttan)',d:'Statdräng Eric Andersson f. 6/3 1832 i Tunaberg och hustru Clara Mathilda Löfgren f. 3/10 1845, gifta 29/12 1867, med barnen.',u:'https://sok.riksarkivet.se/bildvisning/C0008015_00124'},
+  hflT28:{t:'Husförhörslängd Tunaberg 1828–1833, sida 158 (Lilla Uttervik)',d:'Bonden Anders Ersson f. 14/3 1796 i Tunaberg, hustru Anna Andersdotter f. 9/11 1796, dottern Anna Lotta 15/8 1823, sönerna Anders Petter 1828 och Eric 6/3 1832.',u:'https://sok.riksarkivet.se/bildvisning/C0008005_00166'},
+  hflT23:{t:'Husförhörslängd Tunaberg 1823–1828, Lilla Uttervik',d:'Bonden Anders Andersson f. 1797 (överstruken), hustru Anna Andersdotter f. 9/11 1796, dottern Anna Lotta 1823. Drängen Anders Ersson f. 1796 inflyttad 1825. På gården också änkan Anna Nilsdotter f. 1757 med barnen Eric 1786 och Greta 1800.',u:'https://sok.riksarkivet.se/bildvisning/C0008004_00147'},
+  hflT18:{t:'Husförhörslängd Tunaberg 1818–1823, sida 144 (Lilla Uttervik)',d:'Änkan Anna Nilsdotter f. 1757, söner Eric Andersson f. 1786 och Anders Andersson f. 1797, döttrar Brigitta 1795 och Greta 1800. Anders hustru Anna Andersdotter f. 9/11 1796 inflyttad 1822.',u:'https://sok.riksarkivet.se/bildvisning/C0008003_00149'},
+  hflT18s:{t:'Husförhörslängd Tunaberg 1818–1823, Stora Uttervik',d:'Drängen Anders Ersson f. 1796 i bondefamiljen Pehr Anderssons tjänst, inflyttad 1821.',u:'https://sok.riksarkivet.se/bildvisning/C0008003_00115'},
+  fbT23:{t:'Födelsebok Tunaberg 1823, nr 22',d:'Anna Lotta, född 15 augusti 1823 i Lilla Uttervik. Föräldrar: bonden Anders Andersson och Anna Andersdotter, 27 år.',u:'https://sok.riksarkivet.se/bildvisning/C0008022_00076'},
+  fbT96:{t:'Födelsebok Tunaberg 1796, sida 134 nr 9',d:'Anders född 17/3, döpt 20/3 1796. Föräldrar Eric Andersson och Maria Eriksdotter, 27 år, torpare i Snickarstugan.',u:'https://sok.riksarkivet.se/bildvisning/C0008021_00078'},
+  fb32:{t:'Födelsebok Tunaberg 1832, nr 9',d:'Eric, född 6 mars, döpt 11 mars 1832. Föräldrar: bonden Anders Ersson och hustru Anna Andersdotter i Lilla Uttervik.',u:'https://sok.riksarkivet.se/bildvisning/C0008023_00010'},
+  fb45:{t:'Födelsebok Tunaberg 1845, nr 35',d:'Clara Mathilda, född 3 oktober, döpt 5 oktober 1845. Föräldrar: torparen Jonas Peter Jonsson och hustru Christina Nilsdotter på Lilla Torkhult (ortnamnet svårläst).',u:'https://sok.riksarkivet.se/bildvisning/C0008023_00067'},
+  hflB:{t:'Husförhörslängd Björnlunda 1876–1880, sida 302 (Norrby N:o 1)',d:'Karl Erik Larsson f. 25/2 1857 i Björnlunda och hustru Johanna Sofia Eriksson f. 21/3 1855 i Dunker, gifta 1879 (datumet ser ut som 27/7), med dottern Selma Sofia.',u:'https://sok.riksarkivet.se/bildvisning/C0005961_00271'},
+  fbB57:{t:'Födelsebok Björnlunda 1857, februari',d:'Carl Eric, född 25 februari, döpt 28 februari 1857. Föräldrar: Lars Eric Ericsson och hustru Anna Sophia Gustafsdotter på Skenda N:o 2. Faderns titel är svårläst. Modern 29 år.',u:'https://sok.riksarkivet.se/bildvisning/A0015508_00020'},
+  hflB56:{t:'Husförhörslängd Björnlunda 1856–1860, sida 7 (Skenda N:o 2)',d:'Hushållet hos änkan Anna Brita Olsdotter (f. 1789). "Gifte fosterson" Lars Eric Ericsson f. 30/5 1824 i Kattnäs, hustru Anna Sophia Gustafsdotter (datum svårläst, ser ut som 24/2 1826) i Björnlunda, söner Lars Gustaf 1854, Carl Eric 1857 och Nils Johan 1859.',u:'https://sok.riksarkivet.se/bildvisning/C0005957_00014'},
+  fbK24:{t:'Födelsebok Kattnäs 1824, Klöfsta',d:'Lars Eric, född 30 maj, döpt 2 juni 1824 i Klöfsta. Föräldrar: Eric Olsson och hustru Stina Larsdotter, 38 år.',u:'https://sok.riksarkivet.se/bildvisning/C0006868_00022'},
+  fbB28:{t:'Födelsebok Björnlunda 1828, nr 34',d:'Anna Sofia, född 24 augusti, döpt 26 augusti 1828. Föräldrar: måg Gustaf Ersson och hustru Anna Cathrina Andersdotter, 40 år. Trolig men inte säker match.',u:'https://sok.riksarkivet.se/bildvisning/C0005966_00104'},
+  hflD51:{t:'Husförhörslängd Dunker 1851–1855, sida 152 (Wadsbro, Berga rote)',d:'Drängen Eric Persson f. 1812 i Malma (dag svårläst, februari), hustru Anna Charlotta Jonsdotter f. 1824 i Helgesta, barn Carl Eric 1846, Clara Charlotta 1850, Anna Mathilda 1853 och Johanna Sophia 21/3 1855. Inflyttade 1853.',u:'https://sok.riksarkivet.se/bildvisning/C0006106_00165'},
+  fbH24:{t:'Födelsebok Helgesta 1824, november',d:'Anna Charlotta, född 7 november, döpt 9 november 1824 på Holmtorp. Föräldrar: torparen Jonas Ericsson och Maria Andersdotter.',u:'https://sok.riksarkivet.se/bildvisning/C0006620_00130'},
+  fbD55:{t:'Födelsebok Dunker 1855, nr 16',d:'Johanna Sophia, född 21 mars, döpt 29 mars 1855. Föräldrar: drängen Eric Persson och hustru Anna Charlotta Jansdotter, 30 år.',u:'https://sok.riksarkivet.se/bildvisning/C0006120_00013'},
+  fbR89:{t:'Födelsebok Runtuna 1889, nr 9',d:'Aster Eugenia, född 14 april, döpt 28 april 1889. Föräldrar: soldaten Joh. Magn. Mod och Klara Wilh:a Karlsdotter på Magniberg. Fadern 54 år, modern 26.',u:'https://sok.riksarkivet.se/bildvisning/F0003595_00027'},
+  f90m:{t:'Folkräkning 1890: Johan Magnus Mods hushåll, Magniberg, Runtuna',d:'Jordbruksarbetare, f.d. soldat Johan Magnus Mod f. 1834 Stora Malm, Klara Wilhelmina Karlsdotter f. 1862 Björkvik, barnen Karl Bernhard 1883, Johan Martin Werner 1886 och Aster Eugenia 1889.',u:RA+'Johan%20Magnus&postid=Folk_100714431&tab=post'},
+  f00m:{t:'Folkräkning 1900: Johan Magnus Mods hushåll, Runtunaby',d:'Koherde, f.d. soldat Johan Magnus Mod, hustru Klara Wilhelmina Karlsson, döttrarna Aster Eugenia och Ruth Wiktoria f. 1898.',u:RA+'Johan%20Magnus&postid=Folk_111442422&tab=post'},
+  hflR:{t:'Husförhörslängd Runtuna 1886–1890, sida 27 (Magniberg)',d:'Soldat Joh. Magnus Mod f. 1/11 1834 i Stora Malm, änkling 1885, omgift 1886 med Clara Wilh:a Carlsdotter f. 13/8 1862 i Björkvik; dottern Aster Eugenia f. 14/4 1889.',u:'https://sok.riksarkivet.se/bildvisning/C0007357_00035'},
+  fbSM34:{t:'Födelsebok Stora Malm 1834, nr 90',d:'Johan Magnus, född 1 november, döpt 2 november 1834. Föräldrar: drängen Lars Larsson och hustru Lena Arvidsdotter vid Stensjö. Modern 39 år.',u:'https://sok.riksarkivet.se/bildvisning/C0007590_00149'},
+  fbBj62:{t:'Födelsebok Björkvik 1862, nr 60',d:'Clara Wilhelmina, född 13 augusti 1862. Föräldrar: drängen Carl Anders Andersson och hustru Anna Sofia Witberg (efternamnet svårläst) på Mörtbol.',u:'https://sok.riksarkivet.se/bildvisning/A0012171_00008'},
+  hflT10:{t:'Husförhörslängd Tystberga 1876–1880, sida 10 (Klefsta)',d:'Anders Gustaf Eriksson f. 27/7 1839, hustru Anna Sofia Persdotter f. 14/1 1845, gifta 8/10 1868, med barnen. Överst på sidan änkan Katarina Persdotter, Anna Sofias mor.',u:'https://sok.riksarkivet.se/bildvisning/C0008040_00016'},
+  hflT214:{t:'Husförhörslängd Tystberga 1876–1880, sida 214 (Stora Lötstugan)',d:'Torparen Johan Erik Persson f. 3/9 1831 och hustru Anna Sofia Andersdotter f. 1?/12 1839, gifta 1860, med barnen.',u:'https://sok.riksarkivet.se/bildvisning/C0008040_00199'},
+  hflT61:{t:'Husförhörslängd Tystberga 1861–1865, sida 41 (Klöfsta N:o 2)',d:'Brukaren Pär Eric Carlsson f. 8/1 1815 i Tystberga, hustru Caisa Persdotter f. 1/1 1822 i Svärta, barnen Anna Sofia 14/1 1845, Carl Eric 1852, Johanna Mathilda 1854 och Johan August 1860. Hos dem modern, änkan Maja Greta Persdotter f. 1792.',u:'https://sok.riksarkivet.se/bildvisning/C0008037_00043'},
+  fbT15:{t:'Födelsebok Tystberga 1815, januari',d:'Pär Eric, född 8 januari, döpt 10 januari 1815. Föräldrar: Carl Olsson och Maja Greta Persdotter i Klöfsta, 23 år.',u:'https://sok.riksarkivet.se/bildvisning/C0008048_00031'},
+  hflT16:{t:'Husförhörslängd Tystberga 1816–1820, Klöfsta',d:'Carl Olsson f. 1782 i Bogsta, hustru Maja Greta Persdotter f. 1792, sonen Pär Eric 1815, fosterdottern Greta Olsdotter 1810 och svärmodern, änkan Anna Olsdotter f. 1768.',u:'https://sok.riksarkivet.se/bildvisning/C0008028_00039'},
+  hflT10a:{t:'Husförhörslängd Tystberga 1810–1815, Klöfsta',d:'Pär Andersson f. 1760 (överstruken, död under perioden), hustru Anna Olsdotter f. 1768, dottern Maja Greta f. 1792 gift med mågen Carl Olsson f. 1782 i Bogsta.',u:'https://sok.riksarkivet.se/bildvisning/C0008027_00043'},
+  fbT92:{t:'Födelsebok Tystberga 1792, oktober',d:'Maria Greta, född 13 oktober, döpt 16 oktober 1792. Föräldrar: Pehr Andersson i Klöfsta och hustru Anna Olsdotter.',u:'https://sok.riksarkivet.se/bildvisning/C0008047_00164'},
+  fbSv22:{t:'Födelsebok Svärta 1822, nr 1',d:'Catharina, född 1 januari 1822. Föräldrar: Pehr Nilsson och hustru Carin Ersdotter i Stora Dyrkstugan (ortnamnet delvis svårläst), modern 40 år.',u:'https://sok.riksarkivet.se/bildvisning/C0007708_00082'},
+  fbT96b:{t:'Födelsebok Tunaberg 1796, sida 173 nr 3',d:'Anna född 9/11, döpt 13/11 1796. Föräldrar Anders Andersson och Brita Pehrsdotter, 33 år, torparfolk (torpets namn svårläst).',u:'https://sok.riksarkivet.se/bildvisning/C0008021_00098'},
+  fbT12:{t:'Födelsebok Tunaberg 1812, maj',d:'Johan (Jonas) Peter född 25/5, döpt 28/5 1812. Föräldrar torparen Jonas Jonsson och Maria Olsdotter, 32 år, på Lilla Torkhult.',u:'https://sok.riksarkivet.se/bildvisning/C0008022_00049'},
+  hflT43:{t:'Husförhörslängd Tunaberg 1843–1845, sida 134 (Lilla Torkhult)',d:'Torparen Jonas Pet. Jonsson f. 26/5 1812 i Tunaberg och hustru Christ. Nilsdotter f. 29/7 1803 i Tunaberg, med barnen Per Gustaf 1839, Nils Johan 1841, Per August 1843 och Clara Mathilda 3/10 1845.',u:'https://sok.riksarkivet.se/bildvisning/C0008008_00139'},
+  hflSM32:{t:'Husförhörslängd Stora Malm 1832–1835, Stensjö',d:'Drängen Lars Larsson f. 23/5 1796 i Stora Malm och hustru Lena Arvidsdotter f. 25/6 1795 i Stora Malm, med barnen Carolina 1824, Anna Lotta 1826, Lena Mathilda 1829, Carl August 1832 och Johan Magnus 1834.',u:'https://sok.riksarkivet.se/bildvisning/C0007550_00053'},
+  fbSM96:{t:'Födelsebok Stora Malm 1796, maj nr 21',d:'Lars född 23/5, döpt 25/5 1796. Föräldrar Lars Larsson och Anna Larsdotter i Väggen (?), modern 33 år.',u:'https://sok.riksarkivet.se/bildvisning/C0007589_00028'},
+  fbSM95:{t:'Födelsebok Stora Malm 1795, juni nr 38',d:'Lena född 25/6, döpt 28/6 1795. Föräldrar Arvid Pehrsson och Kajsa Olsdotter i Kårtorp, modern 29 år.',u:'https://sok.riksarkivet.se/bildvisning/C0007589_00026'},
+  hflBj61:{t:'Husförhörslängd Björkvik 1861–1865, sida 110 (Mörtbol)',d:'Drängen Carl Anders Andersson f. 15/12 1834 i Björkvik och hustru Anna Sofia Widberg f. 4/2 1833 i Stora Malm, med barn.',u:'https://sok.riksarkivet.se/bildvisning/C0005920_00110'},
+  fbBj34:{t:'Födelsebok Björkvik 1834, december',d:'Carl Anders född 15/12, döpt 18/12 1834. Föräldrar drängen Anders Andersson och Gustava Qvist (gårdsnamnet slutar på -petorp, svårläst).',u:'https://sok.riksarkivet.se/bildvisning/C0005939_00215'},
+  fbSM33:{t:'Födelsebok Stora Malm 1833, februari nr 11',d:'Anna Sophia född 4/2, döpt 5/2 1833, antecknad som oäkta. Modern är änkan Anna Widberg vid Hartorp. Ingen far anges.',u:'https://sok.riksarkivet.se/bildvisning/C0007590_00136'},
+  hflK15:{t:'Husförhörslängd Kattnäs 1815–1829, Klöfsta',d:'Bonden Eric Olofsson f. 1773 i Kattnäs och hustru Stina Larsdotter f. 1786 i Kattnäs, med döttrarna Anna Stina 1808, Maja 1810 och Catharina 1815.',u:'https://sok.riksarkivet.se/bildvisning/C0006857_00030'},
+  hflH24:{t:'Husförhörslängd Helgesta 1824–1830, sida 173 (Holmtorp)',d:'Torparen Jonas Ericsson f. 29/9 1790 i Flen, inflyttad 1821 från Flen, och hustru Maria Andersdotter f. 10/10 1789 i Helgesta, med döttrarna Christina Catharina 1817, Inga Sophia 1820, Ulrika Maria 1822, Anna Charlotta 7/11 1824, Maria Margareta 1827 och Johanna 1830.',u:'https://sok.riksarkivet.se/bildvisning/C0006603_00186'},
+  fbF90:{t:'Födelsebok Flen 1790, september',d:'Jonas född 29/9, döpt 30/9 1790. Föräldrar Jonas Ersson och Ingrid Olsdotter på Stafstorp (?). Datum och socken stämmer, men fadersnamnet passar inte med Ericsson.',u:'https://sok.riksarkivet.se/bildvisning/C0006288_00079'},
+  hflT06:{t:'Husförhörslängd Tunaberg 1806–1811, sida 101 (Lilla Torkhult)',d:'Torparen Olof Ersson f. 10/11 1740 på Lilla Torkhult och hustru Maria Nilsdotter f. 1739 i Tunaberg. Måg (svärson) torparen Jonas Jonsson f. 1779 (födelseorten svårläst) och hustru Maria Olsdotter f. 1780 på Lilla Torkhult, med dottern Maria Christina 1810.',u:'https://sok.riksarkivet.se/bildvisning/C0008000_00116'},
+  hflT18u:{t:'Husförhörslängd Tunaberg 1818–1823, Lilla Uttervik och Stora Uttervik',d:'Anna Andersdotter f. 9/11 1796 står som hustru till Anders Andersson f. 1797 på Lilla Uttervik och flyttade dit 1822. Anders Ersson f. 14/3 1796 kom 1821 som dräng till Stora Uttervik från Skara i Tunaberg.',u:'https://sok.riksarkivet.se/bildvisning/C0008003_00149'},
+  hflT18sk:{t:'Husförhörslängd Tunaberg 1818–1823, sida 107 (Stora Skara)',d:'Drängen Anders Ersson f. 14/3 1796 står på Stora Skara och är struken när han flyttar 1821.',u:'https://sok.riksarkivet.se/bildvisning/C0008003_00111'},
+  hflT06sk:{t:'Husförhörslängd Tunaberg 1806–1811, sida 96–99 (Skara)',d:'Lilla och Stora Skara samt Skarastugan 1806–11. Ingen familj med Eric Andersson, Maria Eriksdotter och en son Anders född 1796 bor där.',u:'https://sok.riksarkivet.se/bildvisning/C0008000_00112'},
+  hflT06sn:{t:'Husförhörslängd Tunaberg 1806–1811, sida 61 (Snickarstugan)',d:'Torparen Anders Pehrsson f. 27/8 176? och hustru Maria Ersdotter f. 1769 i Lapptorp. Under dem: hustruns son Anders f. 17/3 1796 på Snickarstugan och hustruns son Eric f. 21/10 1798.',u:'https://sok.riksarkivet.se/bildvisning/C0008000_00074'},
+  fbJul:{t:'Församlingsbok Julita 1920–1929, sida 518 (Fogelstad)',d:'Ladugårdsförman Lars Edvin Larsson f. 22/6 1892 i Björnlunda, gift 18/7 1915, inflyttad 4/11 1920 (orten svårläst). Hustru Julia Augusta Axelsson f. 16/2 1895 i Gåsinge, dottern Alva Gunborg f. 5/5 1915 i Björkvik. Raden ovanför: förre ladugårdsförmannen Oskar Samuel Karlsson. Raden under: nästa ladugårdsförman, Anna Sofia Jansson Rasbo f. 15/1 1893 i Hedemora, inflyttad från Stora Malm 30/1 1926. Kräver gratis inloggning på Riksarkivet.',u:'https://sok.riksarkivet.se/bildvisning/00156127_00121'},
+  kbFog:{t:'Kassabok Fogelstad 1925–1926 (KvinnSam, Alvin)',d:'Medborgarskolans hushållskonto 1925. Under Hushållets utgifter står bland annat "Fogelstad gård f. mjölk", med inköp april–augusti 1925 för 214,85 kr, och dessutom kött, potatis, mejeri, trädgård, hönshus och ved från gården. Mjölken kom alltså från ladugården där Edvin var förman. Uppslag 10.',u:'https://www.alvin-portal.org/alvin/view.jsf?pid=alvin-record%3A645905'},
+  tamm:{t:'Elisabeth Tamm (tham-tamm.se och Svenskt kvinnobiografiskt lexikon)',d:'Elisabeth Tamm ärvde Fogelstad 1905 efter fadern August Tamm och drev själv jordbruket, utan arrendator. Hon var en av de fem första kvinnorna i riksdagen 1921 och startade Kvinnliga medborgarskolan på gården 1925.',u:'https://skbl.se/sv/artikel/ElisabethTamm'},
+  uflJul:{t:'Utflyttningslängd Julita 1925, nr 52',d:'Lars Edvin Larsson, ladugårdsförman, med hustru och barn, från Fogelstad (församlingsboken sida 518) till Bogsta. Utflyttad 12/11 1925. Kräver gratis inloggning på Riksarkivet.',u:'https://sok.riksarkivet.se/bildvisning/00156141_00060'},
+  fbT31:{t:'Födelsebok Tystberga 1831, september',d:'Jan Eric, född 3 september, döpt 4 september 1831. Föräldrar: Pehr Pehrsson (titeln svårläst) och hustru Stina Lisa Ersdotter. Bland faddrarna en torpare på Lilla Lötstugan.',u:'https://sok.riksarkivet.se/bildvisning/C0008048_00089'},
+  fbT39a:{t:'Födelsebok Tystberga 1839, juli',d:'Anders Gustaf, född 27 juli 1839. Föräldrar: torparen Eric Ersson och hustru Anna Catharina Ersdotter, 36 år.',u:'https://sok.riksarkivet.se/bildvisning/C0008049_00010'},
+  fbT39b:{t:'Födelsebok Tystberga 1839, december',d:'Anna Sophia, född 12 december, döpt 15 december 1839. Föräldrar: torparen Anders Andersson och hustru Maja Pehrsdotter, 27 år.',u:'https://sok.riksarkivet.se/bildvisning/C0008049_00012'},
+  fbT45:{t:'Födelsebok Tystberga 1845, januari',d:'Anna Sophia, född 14 januari, döpt 18 januari 1845. Föräldrar: Pär Eric Carlsson och hustru Catharina Persdotter i Klefsta.',u:'https://sok.riksarkivet.se/bildvisning/C0008049_00023'},
+  f80m:{t:'Folkräkning 1880: soldattorp N:o 544, Runtuna',d:'Soldat Johan Magnus Mod f. 1834, då gift med Brita Sofia Larsdotter f. 1826. Klara Wilhelmina var alltså hans andra hustru.',u:RA+'Johan%20Magnus&postid=Folk_115958663&tab=post'}
+};
+const P=[
+ {id:2,n:'Per Olof Eriksson',y:'f. 1944',pl:'Nyköping',f:['Född 1944 i Nyköping.','Familjen bodde på Ringvägen 7 (Öster), alltså troligen Nyköpings Östra församling.'],s:[],oral:true,root:true},
+ {id:4,n:'Holger Lennart Eriksson',y:'f. 1916',pl:'Halla',f:['Född 1916 i Halla.','Växte upp på torpet Tallsätter i Halla, där pappan var smed.'],s:['f30a','car'],sib:'Syskon: Algot 1909 (lösarbetare 1930), Aina 1910, Bengt 1913, Elis 1914 (jordbruksarbetare 1930), Majbritt 1921, Karl 1925 och fosterdottern Ruth 1920.'},
+ {id:5,n:'Alva Gunborg Larsson',y:'f. 5 maj 1915',pl:'Björkvik → Fogelstad → Bogsta',f:['Född 5 maj 1915 i Björkvik.','Växte upp på Fogelstad i Julita 1920–1925, där pappan var ladugårdsförman.','Bodde 1930 med föräldrarna på Hamrahopen i Bogsta.','Gift Eriksson med Holger.'],s:['fbJul','f30e'],sib:'Syster: Julia Kristina Marianne, f. 1926 i Bogsta.'},
+ {id:8,n:'Albert Vilhelm Eriksson',y:'1884–1935',pl:'Tunaberg → Halla',f:['Född 1884 i Tunaberg, på Frankhyttan.','Gift 1907. Gårdssnickare 1910, smed och slöjdare 1930.','Flyttade 1917 från Råby-Rönö till Tallsätter i Halla, smed vid Ekeby smedja.','Död 1935.'],s:['f00a','f10a','f30a','car','pet'],sib:'Syskon 1900: Anders Gustaf 1877, Klara Vilhelmina 1882, Axel Konrad 1888.'},
+ {id:9,n:'Astrid Eugenia Mod',y:'f. 14 april 1889',pl:'Runtuna',f:['Född 14 april 1889 på Magniberg i Runtuna, döpt Aster Eugenia.','Heter Aster i alla källor till 1910, Astrid först 1930.','Gift med Albert 1907; bodde i Tunaberg och från 1917 på Tallsätter i Halla.'],s:['fbR89','f90m','f00m','f10a','f30a','car'],sib:'Syskon: Karl Bernhard 1883, Johan Martin Werner 1886, Ruth Wiktoria 1898.'},
+ {id:10,n:'Lars Edvin Larsson',y:'f. 22 juni 1892',pl:'Björnlunda → Fogelstad → Bogsta',f:['Född 22 juni 1892 i Björnlunda.','Gift 18 juli 1915 med Julia Augusta Axelsson.','Ladugårdsförman på Fogelstad i Julita, Elisabeth Tamms gods, från 4 november 1920 till november 1925. Det bekräftar familjens berättelse.','Han efterträdde ladugårdsförmannen Oskar Samuel Karlsson. Efter honom tog en kvinna över: Anna Sofia Jansson Rasbo kom från Stora Malm 30 januari 1926. Tamm blev känd för sina kvinnliga ladugårdsförmän, och Edvin var en av de sista männen på posten.','Arbetsgivaren var Elisabeth Tamm själv. Hon ärvde Fogelstad 1905 och skötte jordbruket utan arrendator. Hon satt i riksdagen från 1921.','Mjölken från hans ladugård syns i Medborgarskolans kassabok 1925: "Fogelstad gård f. mjölk", 214,85 kr april–augusti. Skolans kök köpte även kött, potatis och mejerivaror från gården.','Flyttade 12 november 1925 till Hamrahopen i Bogsta och var ladugårdsförman där 1930.'],s:['fbJul','uflJul','kbFog','tamm','f00l','f30e'],sib:'Syskon 1900: Elin Viktoria 1890, Signe Josefina 1896, Karl Rune 1900.'},
+ {id:11,n:'Julia Augusta Axelsson',y:'f. 16 feb 1895',pl:'Gåsinge',f:['Född 16 februari 1895 i Gåsinge, uppvuxen på Tryntorpsstugan.','Gift med Edvin 18 juli 1915. Bodde på Fogelstad 1920–1925 och därefter i Bogsta.'],s:['fbJul','f00j','f30e'],sib:'Syskon 1900: Karl Valdemar 1890, Axelina Sofia 1892, Adèle Elisabet 1896, Anna Cecilia 1899.'},
+ {id:16,n:'Erik Andersson',y:'f. 6 mars 1832',pl:'Tunaberg',f:['Född 6 mars 1832 i Lilla Uttervik, Tunaberg, son till bonden Anders Ersson.','Gift 29 december 1867 med Klara Matilda.','Statdräng på Frankhyttan både 1880 och 1900.'],s:['fb32','hfl80','f80a','f00a'],sib:'Barn 1880–1900: Anna Mathilda 1868, Karl Erik 1870, Adolf Fredrik 1875, Anders Gustaf 1877, Johan Oscar 1879, Klara Vilhelmina 1882, Albert Vilhelm 1884, Axel Konrad 1888. Halvsyster (moderns första äktenskap): Anna Lotta 1823. Bror: Anders Petter 1828.'},
+ {id:17,n:'Klara Matilda Löfgren',y:'f. 3 okt 1845',pl:'Tunaberg',f:['Född 3 oktober 1845 i Tunaberg.','I födelseboken heter föräldrarna Jonsson och Nilsdotter; namnet Löfgren tog hon troligen senare. Datum och socken stämmer exakt med husförhörslängden.','Skrivs "Clara Mathilda" 1880.'],s:['fb45','hfl80','f80a','f00a']},
+ {id:18,n:'Johan Magnus Mod',y:'f. 1 nov 1834',pl:'Stora Malm → Runtuna',f:['Född 1 november 1834 vid Stensjö i Stora Malm, son till drängen Lars Larsson.','Indelt soldat på soldattorp N:o 544 i Runtuna 1880; soldatnamnet Mod blev Astrids efternamn.','Jordbruksarbetare på Magniberg 1890 och koherde i Runtunaby 1900.','Gift första gången med Brita Sofia Larsdotter (f. 1826), änkling 1885, omgift 1886 med Klara Wilhelmina.'],s:['fbSM34','f80m','hflR','fbR89','f90m','f00m']},
+ {id:19,n:'Klara Wilhelmina Karlsdotter',y:'f. 13 aug 1862',pl:'Björkvik',f:['Född 13 augusti 1862 på Mörtbol i Björkvik, dotter till drängen Carl Anders Andersson. Samma socken där Alva föddes 1915.','26 år när Astrid föddes; maken var 28 år äldre.','Hade sönerna Karl Bernhard (1883), Ernst Adius (1885, död 1886) och Johan Martin Werner (1886) innan hon gifte sig.'],s:['fbBj62','hflR','fbR89','f90m','f00m']},
+ {id:20,n:'Karl Erik Larsson',y:'f. 25 feb 1857',pl:'Björnlunda',f:['Född 25 februari 1857 på Skenda i Björnlunda.','Gift 1879 med Johanna Sofia.','Statdräng på Norrby i Björnlunda 1880, backstugehjon på Gustafsberg 1900. Stavas "Larson" 1900.'],s:['fbB57','hflB','f80l','f00l'],sib:'Barn: Selma Sofia 1880, Elin Viktoria 1890, Lars Edvin 1892, Signe Josefina 1896, Karl Rune 1900.'},
+ {id:21,n:'Johanna Sofia Erikson',y:'f. 21 mars 1855',pl:'Dunker',f:['Född 21 mars 1855 i Dunker, dotter till drängen Eric Persson.','Stavas Eriksson 1880 och Erikson 1900.'],s:['fbD55','hflB','f80l','f00l']},
+ {id:22,n:'Axel Teodor Andersson',y:'f. 1869',pl:'Tystberga',f:['Född 1869 i Tystberga, växte upp på Klefsta.','Torpare på Tryntorpsstugan i Gåsinge 1900.'],s:['f80k','f90k','f00j'],sib:'Syskon: Gustaf Alfred 1871, Augusta Sofia 1873, halvsyster Ida Matilda 1883.'},
+ {id:23,n:'Augusta Sofia Johansson',y:'f. 1865',pl:'Tystberga',f:['Född 1865 i Tystberga, växte upp på torpet Stora Lötstugan.','Fick sonen Karl Valdemar 1890 innan hon gifte sig med Axel Teodor; 1900 räknas han som deras son.'],s:['f80s','f90s','f00j'],sib:'Syskon: Karl Erik 1860, Johan August 1869, Anders Alfred 1872, Erika Matilda 1874, Amanda Maria 1876, Per Gustaf 1879, Hilda Karolina 1882, Tekla Lovisa 1885.'},
+ {id:44,n:'Anders Gustaf Eriksson',y:'f. 27 juli 1839',pl:'Tystberga',f:['Född 27 juli 1839 i Tystberga, son till torparen Eric Ersson.','Gift 8 oktober 1868 med Anna Sofia Persdotter.','Dräng på Klefsta 1880, hemmansbrukare där 1890.','Gifte om sig med Anna Lovisa Törnblom (f. Jonsdotter, f. 1845) någon gång under 1880-talet.'],s:['fbT39a','hflT10','f80k','f90k']},
+ {id:45,n:'Anna Sofia Persdotter',y:'f. 14 jan 1845',pl:'Klefsta, Tystberga',f:['Född 14 januari 1845 i Klefsta, dotter till Pär Eric Carlsson och Catharina Persdotter.','Finns på Klefsta 1880 men inte 1890, då Anders Gustaf har en ny hustru. Troligen död under 1880-talet; bör kontrolleras i dödboken.'],s:['fbT45','hflT10','f80k']},
+ {id:46,n:'Johan Erik Persson',y:'f. 3 sep 1831',pl:'Tystberga',f:['Född 3 september 1831 i Tystberga, son till Pehr Pehrsson.','Gift 1860 med Anna Sofia Andersdotter.','Torpare på Stora Lötstugan 1880 och 1890.'],s:['fbT31','hflT214','f80s','f90s']},
+ {id:47,n:'Anna Sofia Andersdotter',y:'f. 12 dec 1839',pl:'Tystberga',f:['Född 12 december 1839 i Tystberga, dotter till torparen Anders Andersson och Maja Pehrsdotter. Husförhörslängden har dagen otydligt som 1?/12.'],s:['fbT39b','hflT214','f80s','f90s']}
+];
+P.push(
+ {id:32,n:'Anders Ersson',y:'f. 17 mars 1796',pl:'Snickarstugan → Stora Skara → Lilla Uttervik, Tunaberg',f:['Husförhörslängden ger 14 mars 1796 i Tunaberg (en annan längd skriver 14/4).','Född 17 mars 1796 på torpet Snickarstugan i Tunaberg, son till torparen Eric Andersson och Maria Eriksdotter. Bekräftat: husförhörslängden 1806–11 har honom på Snickarstugan som "hustruns son", född 17/3 1796.','Dräng på Stora Skara i Tunaberg 1818–21 och flyttade därifrån 1821 som dräng till Stora Uttervik.','Fadern Eric dog troligen när Anders var liten. 1806–11 bodde Anders kvar på Snickarstugan med mor och styvfar, torparen Anders Pehrsson.','Flyttade 1825 till Lilla Uttervik och gifte sig med änkan Anna Andersdotter. Genom giftet blev han bonde på hemmanet.'],s:['fbT96','hflT06sn','hflT18sk','hflT18s','hflT18u','hflT23','hflT28','fb32']},
+ {id:33,n:'Anna Andersdotter',y:'f. 9 nov 1796',pl:'Lilla Uttervik, Tunaberg',f:['Född 9 november, döpt 13 november 1796 i Tunaberg. Datumet stämmer exakt med husförhörslängden.','Föräldrar: Anders Andersson och Brita Pehrsdotter, torparfolk.','Flyttade 1822 till Lilla Uttervik som hustru till bondsonen Anders Andersson, född 1797. När han dött gifte hon om sig 1825 med Anders Ersson.'],s:['fbT96b','hflT18u','hflT28','hflT23','hflT18']},
+ {id:34,n:'Jonas Peter Jonsson',y:'f. 25 maj 1812',pl:'Lilla Torkhult, Tunaberg',f:['Född 25 maj, döpt 28 maj 1812 på Lilla Torkhult. I födelseboken heter han Johan Peter, i husförhörslängden Jonas Peter född 26/5.','Föräldrarna Jonas Jonsson och Maria Olsdotter var torpare på samma torp. Torpet gick alltså vidare från far till son.','Torpare på Lilla Torkhult 1843–45 med hustru och fyra barn.'],s:['fbT12','hflT43','fb45'],sib:'Barn: Per Gustaf 1839, Nils Johan 1841, Per August 1843, Clara Mathilda 1845.'},
+ {id:35,n:'Christina Nilsdotter',y:'f. 29 juli 1803 (?)',pl:'Lilla Torkhult, Tunaberg',f:['Husförhörslängden ger 29 juli 1803 i Tunaberg. Årtalet är svårläst.','Hon finns inte i Tunabergs födelsebok i juli 1803 eller juli 1805, så hennes föräldrar är inte hittade än.'],s:['hflT43','fb45']});
+P.push(
+ {id:40,n:'Lars Eric Ericsson',y:'f. 30 maj 1824',pl:'Kattnäs → Skenda, Björnlunda',f:['Född 30 maj, döpt 2 juni 1824 i Klöfsta, Kattnäs.','I husförhörslängden 1856–60 står han som "gifte fosterson" hos änkan Anna Brita Olsdotter på Skenda N:o 2. Han hade alltså vuxit upp hos henne, inte hos sina biologiska föräldrar.','Hittas inte i folkräkningen 1880. Han dog troligen före dess.'],s:['fbK24','hflB56','fbB57'],sib:'Barn: Lars Gustaf 1854, Carl Eric 1857, Nils Johan 1859.'},
+ {id:41,n:'Anna Sophia Gustafsdotter',y:'f. 1828 (troligen)',pl:'Björnlunda',f:['Husförhörslängden ger ett svårläst datum som ser ut som 24/2 1826. Någon Anna Sophia finns inte i Björnlundas födelsebok varken i februari eller juni 1826.','Hon var 29 år i februari 1857, vilket pekar på 1827–28. Bästa träffen är Anna Sofia född 24 augusti 1828, dotter till Gustaf Ersson och Anna Cathrina Andersdotter. Samma dag och rätt fadersnamn, men månad och år skiljer. Räkna den som trolig, inte säker.'],s:['hflB56','fbB28','fbB57']},
+ {id:42,n:'Eric Persson',y:'f. feb 1812',pl:'Malma → Wadsbro, Dunker',f:['Född i februari 1812 i "Malma" enligt husförhörslängden. Dagen är svårläst.','Dräng på Wadsbro under Berga i Dunker. Familjen flyttade dit 1853.'],s:['hflD51','fbD55'],sib:'Barn: Carl Eric 1846, Clara Charlotta 1850, Anna Mathilda 1853, Johanna Sophia 1855.'},
+ {id:43,n:'Anna Charlotta Jonsdotter',y:'f. 7 nov 1824',pl:'Holmtorp, Helgesta → Dunker',f:['Född 7 november, döpt 9 november 1824 på torpet Holmtorp i Helgesta.','Husförhörslängden ger november 1824 i Helgesta, och hon är den enda Anna Charlotta som föddes där den månaden.','Kallas Jansdotter i Dunkers födelsebok 1855 och Jonsdotter i husförhörslängden. Det är samma namn: Jan och Jonas skrevs ofta om vartannat.'],s:['fbH24','hflD51','fbD55']},
+ {id:80,n:'Eric Olsson',y:'f. 1773',pl:'Klöfsta, Kattnäs',f:['Bonde på Klöfsta i Kattnäs, född 1773 i Kattnäs (Eric Olofsson i husförhörslängden).','Kattnäs födelsebok börjar först 1814, så hans egen födelse är svår att hitta.'],s:['hflK15','fbK24'],sib:'Barn: Anna Stina 1808, Maja 1810, Catharina 1815, Lars Eric 1824.'},
+ {id:81,n:'Stina Larsdotter',y:'f. 1786',pl:'Klöfsta, Kattnäs',f:['Född 1786 i Kattnäs. Hon var 38 år när Lars Eric föddes 1824.'],s:['hflK15','fbK24']},
+ {id:82,n:'Gustaf Ersson',y:'',pl:'Björnlunda',f:['Trolig far till Anna Sophia (se osäkerheten hos henne).','Kallas "måg" i födelseboken 1828, alltså svärson som bodde på svärföräldrarnas gård.'],s:['fbB28']},
+ {id:83,n:'Anna Cathrina Andersdotter',y:'f. ca 1788',pl:'Björnlunda',f:['Trolig mor till Anna Sophia. Hon var 40 år vid födseln 1828.'],s:['fbB28']},
+ {id:86,n:'Jonas Ericsson',y:'f. 29 sep 1790',pl:'Flen → Holmtorp, Helgesta',f:['Född 29 september 1790 i Flen enligt husförhörslängden. Flyttade 1821 från Flen till Helgesta.','Torpare på Holmtorp i Helgesta på 1820-talet.','I Flens födelsebok föddes en Jonas just den dagen, men fadern heter Jonas Ersson. Då borde sonen hetat Jonsson. Kopplingen är därför bara möjlig.'],s:['hflH24','fbF90','fbH24'],sib:'Barn: Christina Catharina 1817, Inga Sophia 1820, Ulrika Maria 1822, Anna Charlotta 1824, Maria Margareta 1827, Johanna 1830.'},
+ {id:87,n:'Maria Andersdotter',y:'f. 10 okt 1789',pl:'Helgesta',f:['Född 10 oktober 1789 i Helgesta enligt husförhörslängden.','Hon finns inte i Helgestas födelsebok i oktober 1789, så föräldrarna är inte hittade än.'],s:['hflH24','fbH24']});
+P.push(
+ {id:36,n:'Lars Larsson',y:'f. 23 maj 1796',pl:'Stora Malm',f:['Född 23 maj, döpt 25 maj 1796 i Stora Malm.','Föräldrar: Lars Larsson och Anna Larsdotter i Väggen (gårdsnamnet något osäkert).','Dräng vid Stensjö 1832–35 med hustru och fem barn.'],s:['fbSM96','hflSM32','fbSM34'],sib:'Barn: Carolina 1824, Anna Lotta 1826, Lena Mathilda 1829, Carl August 1832, Johan Magnus 1834.'},
+ {id:37,n:'Lena Arvidsdotter',y:'f. 25 juni 1795',pl:'Kårtorp → Stensjö, Stora Malm',f:['Född 25 juni, döpt 28 juni 1795 i Kårtorp, Stora Malm.','Föräldrar: Arvid Pehrsson och Kajsa Olsdotter.'],s:['fbSM95','hflSM32']},
+ {id:38,n:'Carl Anders Andersson',y:'f. 15 dec 1834',pl:'Björkvik',f:['Född 15 december, döpt 18 december 1834 i Björkvik.','Föräldrar: drängen Anders Andersson och Gustava Qvist.','Dräng på Mörtbol i Björkvik 1861–65.'],s:['fbBj34','hflBj61','fbBj62']},
+ {id:39,n:'Anna Sofia Widberg',y:'f. 4 feb 1833',pl:'Hartorp, Stora Malm → Mörtbol, Björkvik',f:['Född 4 februari, döpt 5 februari 1833 vid Hartorp i Stora Malm.','I födelseboken står hon som oäkta, alltså född utanför äktenskap. Modern var änkan Anna Widberg, och ingen far är angiven. Efternamnet Widberg kommer därför från moderns döde make.','Stavas Witberg och Widberg i olika böcker.'],s:['fbSM33','hflBj61','fbBj62']},
+ {id:88,n:'Eric Ersson',y:'',pl:'Tystberga',f:['Torpare i Tystberga 1839, när sonen Anders Gustaf föddes. Torpets namn är svårläst.'],s:['fbT39a']},
+ {id:89,n:'Anna Catharina Ersdotter',y:'f. ca 1803',pl:'Tystberga',f:['Mor till Anders Gustaf. Hon var 36 år vid hans födelse 1839.'],s:['fbT39a']},
+ {id:90,n:'Pär Eric Carlsson',y:'1815–1866',pl:'Klöfsta, Tystberga',f:['Född 8 januari 1815 på Klöfsta i Tystberga, son till Carl Olsson och Maja Greta Persdotter.','Brukare på Klöfsta N:o 2 på 1860-talet, samma gård som hans morfar brukade på 1790-talet.','Död omkring januari 1866: hustrun står som änka från 11/1 1866.'],s:['fbT15','hflT16','hflT61','fbT45','hflT10'],sib:'Barn: Anna Sofia 1845, Carl Eric 1852, Johanna Mathilda 1854, Johan August 1860.'},
+ {id:91,n:'Catharina Persdotter',y:'f. 1 jan 1822',pl:'Svärta → Klöfsta',f:['Född på nyårsdagen 1822 i Svärta, dotter till Pehr Nilsson och Carin Ersdotter. Kallas Caisa och Katarina i längderna.','Änka från januari 1866.','Änka och hemmansbrukare på Klefsta 1880, i samma hushåll som dottern Anna Sofia och svärsonen Anders Gustaf.'],s:['fbSv22','hflT61','fbT45','f80k','hflT10']},
+ {id:92,n:'Pehr Pehrsson',y:'',pl:'Tystberga',f:['Far till Johan Erik, född 1831. Yrkestiteln är svårläst i födelseboken.'],s:['fbT31']},
+ {id:93,n:'Stina Lisa Ersdotter',y:'',pl:'Tystberga',f:['Mor till Johan Erik, född 1831.'],s:['fbT31']},
+ {id:94,n:'Anders Andersson',y:'',pl:'Tystberga',f:['Torpare i Tystberga 1839, när dottern Anna Sofia föddes.'],s:['fbT39b']},
+ {id:95,n:'Maja Pehrsdotter',y:'f. ca 1812',pl:'Tystberga',f:['Mor till Anna Sofia. Hon var 27 år vid hennes födelse 1839.'],s:['fbT39b']});
+P.push(
+ {id:180,n:'Carl Olsson',y:'f. 1782',pl:'Bogsta → Klöfsta, Tystberga',f:['Född 1782 i Bogsta.','Gifte in sig på Klöfsta: i längden 1810–15 står han som "måg" (svärson) hos Pär Andersson och Anna Olsdotter.','Lever inte längre i längden 1861–65, där hans hustru är änka.'],s:['hflT10a','hflT16','fbT15']},
+ {id:181,n:'Maja Greta Persdotter',y:'f. 13 okt 1792',pl:'Klöfsta, Tystberga',f:['Född 13 oktober 1792 på Klöfsta, dotter till Pehr Andersson och Anna Olsdotter. Döpt Maria Greta.','Bodde hela livet på Klöfsta. Som änka på 1860-talet bodde hon hos sonen Pär Eric.'],s:['fbT92','hflT10a','hflT16','hflT61']},
+ {id:182,n:'Pehr Nilsson',y:'',pl:'Stora Dyrkstugan, Svärta',f:['Far till Catharina, född 1822. Bodde i Stora Dyrkstugan i Svärta (ortnamnet delvis svårläst).'],s:['fbSv22']},
+ {id:183,n:'Carin Ersdotter',y:'f. ca 1782',pl:'Stora Dyrkstugan, Svärta',f:['Mor till Catharina. Hon var 40 år vid födseln på nyårsdagen 1822.'],s:['fbSv22']},
+ {id:362,n:'Pehr Andersson',y:'f. ca 1760',pl:'Klöfsta, Tystberga',f:['Född omkring 1760. Han finns inte i Tystbergas födelsebok det året, så han kom troligen från en annan socken.','Brukade Klöfsta på 1790-talet, när dottern Maja Greta föddes. Död mellan 1810 och 1815.'],s:['fbT92','hflT10a']},
+ {id:363,n:'Anna Olsdotter',y:'f. ca 1768',pl:'Klöfsta, Tystberga',f:['Född omkring 1768.','Änka på Klöfsta 1816–20, där hon bodde hos dottern och svärsonen.'],s:['fbT92','hflT10a','hflT16']});
+P.push(
+ {id:64,n:'Eric Andersson',y:'',pl:'Snickarstugan, Tunaberg',f:['Torpare på Snickarstugan i Tunaberg när sonen Anders föddes 1796.','Död troligen mellan 1798 och 1806: då står hans barn som "hustruns söner" hos änkan och hennes nye man.'],s:['fbT96','hflT06sn']},
+ {id:65,n:'Maria Eriksdotter',y:'f. 1769',pl:'Lapptorp → Snickarstugan, Tunaberg',f:['Född 1769 i Lapptorp (ortnamnet något osäkert). Hon var 27 år när Anders föddes 1796.','Gifte om sig med torparen Anders Pehrsson och bodde kvar på Snickarstugan 1806–11 med sönerna Anders och Eric.'],s:['fbT96','hflT06sn']},
+ {id:66,n:'Anders Andersson',y:'',pl:'Tunaberg',f:['Far till Anna Andersdotter, född 1796. Torpare i Tunaberg.'],s:['fbT96b']},
+ {id:67,n:'Brita Pehrsdotter',y:'f. ca 1763',pl:'Tunaberg',f:['Mor till Anna Andersdotter. Hon var 33 år i november 1796.'],s:['fbT96b']},
+ {id:68,n:'Jonas Jonsson',y:'f. 1779',pl:'Lilla Torkhult, Tunaberg',f:['Född 1779. Födelseorten är svårläst i husförhörslängden.','Gifte in sig på Lilla Torkhult: 1806–11 står han som måg (svärson) hos Olof Ersson och Maria Nilsdotter, och tog sedan över torpet.'],s:['hflT06','fbT12']},
+ {id:69,n:'Maria Olsdotter',y:'f. 1780',pl:'Lilla Torkhult, Tunaberg',f:['Född 1780 på Lilla Torkhult, dotter till torparen Olof Ersson och Maria Nilsdotter.','Torpet gick från hennes far till hennes man Jonas Jonsson och sedan till sonen Jonas Peter.'],s:['hflT06','fbT12']},
+ {id:72,n:'Lars Larsson',y:'',pl:'Väggen (?), Stora Malm',f:['Far till Lars Larsson, född 1796.'],s:['fbSM96']},
+ {id:73,n:'Anna Larsdotter',y:'f. ca 1763',pl:'Väggen (?), Stora Malm',f:['Mor till Lars Larsson. Hon var 33 år i maj 1796.'],s:['fbSM96']},
+ {id:74,n:'Arvid Pehrsson',y:'',pl:'Kårtorp, Stora Malm',f:['Far till Lena Arvidsdotter, född 1795 i Kårtorp.'],s:['fbSM95']},
+ {id:75,n:'Kajsa Olsdotter',y:'f. ca 1766',pl:'Kårtorp, Stora Malm',f:['Mor till Lena Arvidsdotter. Hon var 29 år i juni 1795.'],s:['fbSM95']},
+ {id:76,n:'Anders Andersson',y:'',pl:'Björkvik',f:['Dräng i Björkvik 1834, när sonen Carl Anders föddes.'],s:['fbBj34']},
+ {id:77,n:'Gustava Qvist',y:'',pl:'Björkvik',f:['Mor till Carl Anders, född 1834 i Björkvik.'],s:['fbBj34']},
+ {id:79,n:'Anna Widberg',y:'',pl:'Hartorp, Stora Malm',f:['Änka vid Hartorp i Stora Malm 1833, när dottern Anna Sophia föddes utom äktenskapet.'],s:['fbSM33']},
+ {id:172,n:'Jonas Ersson',y:'',pl:'Stafstorp (?), Flen',f:['Möjlig far till Jonas Ericsson. En Jonas föddes 29 september 1790 i Flen till Jonas Ersson och Ingrid Olsdotter. Datumet stämmer, men namnet gör kopplingen osäker.'],s:['fbF90']},
+ {id:173,n:'Ingrid Olsdotter',y:'',pl:'Stafstorp (?), Flen',f:['Möjlig mor till Jonas Ericsson (se osäkerheten hos honom).'],s:['fbF90']});
+P.push(
+ {id:138,n:'Olof Ersson',y:'f. 10 nov 1740',pl:'Lilla Torkhult, Tunaberg',f:['Född 10 november 1740 på Lilla Torkhult enligt husförhörslängden 1806–11.','Torpare på Lilla Torkhult. Dottern Maria och svärsonen Jonas Jonsson bodde hos honom och tog över torpet.'],s:['hflT06']},
+ {id:139,n:'Maria Nilsdotter',y:'f. 1739',pl:'Tunaberg → Lilla Torkhult',f:['Född 1739 i Tunaberg. Hustru till Olof Ersson på Lilla Torkhult.'],s:['hflT06']});
+for(let i=64;i<=87;i++)if(!P.some(q=>q.id===i))P.push({id:i,n:'Ej hittad ännu',y:'',pl:'',f:[],s:[],open:true,blank:true});
+const Y={
+ 'Statdräng':'Gift lantarbetare på årskontrakt vid en större gård. Lönen, "staten", betalades mest i natura: spannmål, mjölk, ved och bostad i statarlänga. Systemet avskaffades 1945.',
+ 'Backstugehjon':'Person som bodde i en backstuga, en enkel stuga på någon annans mark utan egen jord. Levde på dagsverken och tillfälliga jobb och hörde till de fattigaste på landsbygden. "Hjon" betyder ungefär person i ett hushåll.',
+ 'Torpare':'Brukade ett torp, ett litet jordbruk på en större gårds mark. Arrendet betalades främst med dagsverken på huvudgården.',
+ 'Gårdssnickare':'Snickare anställd på en gård eller ett gods för att bygga och laga hus, vagnar, redskap och inredning.',
+ 'Smed':'Smidde och lagade järnredskap, skodde hästar och satte hjulringar. Gårdssmedjan var en viktig del av driften på en större gård.',
+ 'Slöjdare':'Hantverkare som tillverkade bruksföremål, oftast av trä. I folkräkningen ofta en bisyssla vid sidan av huvudyrket.',
+ 'Ladugårdsförman':'Arbetsledare i ladugården på en större gård. Ansvarade för djuren, utfodring och mjölkning, och för personalen i ladugården.',
+ 'Soldat':'Indelt soldat. Varje soldat fick ett soldattorp av sin rote och ett soldatnamn, till exempel Mod, som ofta blev släktnamn.',
+ 'Lösarbetare':'Arbetare utan fast anställning som tog tillfälliga jobb där det fanns.',
+ 'Jordbruksarbetare':'Anställd lantarbetare på någon annans gård.',
+ 'Bonde':'Brukade en egen gård med skattlagd jord, eller ett hemman som skattebonde. Högre status än torpare och statare.',
+ 'Koherde':'Vallade och skötte kor, ofta åt en hel by eller en större gård. Ett vanligt arbete för äldre män och före detta soldater.',
+ 'Dräng':'Ogift eller ung manlig tjänare på en gård, anställd per år. Kallades ibland dräng även som gift om han bodde och arbetade på gården.',
+ 'Fosterson':'Pojke som vuxit upp i en annan familj än sina föräldrars, ofta hos släktingar eller hos en familj som fick betalt av socknen. Kunde ärva gården om fosterföräldrarna saknade egna barn.',
+ 'Måg':'Svärson. En måg som bodde på svärföräldrarnas gård tog ofta över den med tiden.',
+ 'Brukare':'Den som brukade (drev) en gård, som ägare eller arrendator. I längderna förkortat "Bruk."',
+ 'Hemmansbrukare':'Brukade ett hemman, en hel bondgård med skattlagd jord, antingen som ägare eller arrendator. Ett steg upp från dräng och torpare.'
+};
+const J={8:[['Gårdssnickare','1910'],['Smed','1930, vid Ekeby smedja'],['Slöjdare','1930']],10:[['Ladugårdsförman','1920–25 på Fogelstad, 1930 i Bogsta']],16:[['Statdräng','1880 och 1900']],20:[['Statdräng','1880'],['Backstugehjon','1900']],22:[['Torpare','1900']],44:[['Dräng','1880'],['Hemmansbrukare','1890']],46:[['Torpare','1880 och 1890']]};
+const WIFE=[139,65,67,69,73,75,77,79,173,181,183,363,81,83,87,9,11,17,19,21,23,33,35,37,39,41,43,45,47,89,91,93,95];
+Object.assign(J,{90:[['Brukare','1861–65, Klöfsta N:o 2']],180:[['Måg','1810–15, Klöfsta']],32:[['Dräng','1821–25, Stora Uttervik'],['Bonde','1828–33, Lilla Uttervik']],40:[['Fosterson','1856–60, hos änkan på Skenda']],82:[['Måg','1828']],86:[['Torpare','1824']],34:[['Torpare','1845']],42:[['Dräng','1855']],36:[['Dräng','1834']],38:[['Dräng','1862']],88:[['Torpare','1839']],94:[['Torpare','1839']],18:[['Soldat','1880'],['Jordbruksarbetare','1890'],['Koherde','1900']]});
+const by={};P.forEach(p=>by[p.id]=p);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rel=id=>{if(id===2)return 'Pappa';const t=[];let x=id;while(x>1){t.unshift(x%2?'mor':'far');x=Math.floor(x/2);}const g=[];for(let i=0;i<t.length;i+=2)g.push(t.slice(i,i+2).join(''));const s=g.join('s ');return s[0].toUpperCase()+s.slice(1);};
+const known=id=>by[id]&&!by[id].blank;
+const lab=id=>{if(id===2)return 'Din pappa';const c=by[Math.floor(id/2)];const w=c?c.n.split(' '):[];const fn=w.length>2?w.slice(0,-1).join(' '):(w[0]||'');return (id%2?'Mor':'Far')+' till '+fn;};
+const BR=[[8,'Eriksson','Farfars far Albert: smeder och statare i Tunaberg och Halla'],[9,'Mod','Farfars mor Astrid: soldat- och drängfamiljer i Runtuna, Stora Malm och Björkvik'],[10,'Larsson','Farmors far Edvin: ladugårdsförman, statare och drängar i Björnlunda och Dunker'],[11,'Axelsson','Farmors mor Julia: torpare och hemmansbrukare i Tystberga och Gåsinge']];
+let curB=8;
+const nd=(id,cls)=>{if(!known(id))return '<div class="nd none"><small>'+lab(id)+'</small><b>Inte hittad ännu</b></div>';const p=by[id];const sub=(p.y?esc(p.y)+' · ':'')+esc(p.pl);const tl=J[id]?'<em>'+esc([...new Set(J[id].map(j=>j[0]))].join(' · '))+'</em>':'';
+ if(cls&&cls.includes('head'))return '<button class="nd '+cls+(id===curB?' on':'')+'" data-b="'+id+'" title="'+rel(id)+'"><small>'+lab(id)+' · '+BR.find(b=>b[0]===id)[1]+'-grenen</small><b>'+esc(p.n)+'</b><span>'+sub+'</span>'+tl+'</button>';
+ return '<a class="nd '+(cls||'')+'" href="#p'+id+'" title="'+rel(id)+'"><small>'+lab(id)+'</small><b>'+esc(p.n)+'</b><span>'+sub+'</span>'+tl+'</a>';};
+const chart=(id,d,cls)=>(d<=0||!known(id))?nd(id,cls(id)):'<div class="tr">'+nd(id,cls(id))+'<div class="par">'+chart(id*2,d-1,cls)+chart(id*2+1,d-1,cls)+'</div></div>';
+const drawAll=()=>{
+ document.getElementById('overview').innerHTML=chart(2,2,id=>id===2?'root':(id>=8?'head':''));
+ document.getElementById('tabs').innerHTML=BR.map(([id,t])=>'<button role="tab" aria-selected="'+(id===curB)+'" data-b="'+id+'">'+t+'-grenen</button>').join('');
+ const b=BR.find(x=>x[0]===curB);document.getElementById('bdesc').textContent=b[2];
+ document.getElementById('branch').innerHTML=chart(curB,7,id=>id===curB?'root':'');};
+drawAll();
+const grp=id=>{let x=id;while(x>11)x=Math.floor(x/2);return x>=8?'g'+x:'';};
+document.getElementById('big').innerHTML=chart(2,9,id=>(id===2?'root ':'')+grp(id));
+const setMode=m=>{const big=m==='stort';document.getElementById('bigview').hidden=!big;document.getElementById('grenview').hidden=big;
+ document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.mode===m)));
+ if(big){const sc=document.querySelector('.bigscroll');sc.scrollTop=Math.max(0,(sc.scrollHeight-sc.clientHeight)/2);sc.scrollLeft=0;}};
+document.getElementById('trad').addEventListener('click',e=>{const md=e.target.closest('[data-mode]');if(md){setMode(md.dataset.mode);if(md.classList.contains('back')&&document.getElementById('trad').scrollIntoView)document.getElementById('trad').scrollIntoView();return;}const b=e.target.closest('[data-b]');if(b){curB=+b.dataset.b;drawAll();}});
+document.getElementById('people').innerHTML=P.filter(p=>!p.blank).map(p=>'<article class="person" id="p'+p.id+'"><h3>'+esc(p.n)+'</h3><p class="life">'+(p.y?esc(p.y)+' · ':'')+esc(p.pl)+'</p>'+(J[p.id]?'<dl class="jobs">'+J[p.id].map(([t,w])=>'<dt>'+esc(t)+' <span>'+esc(w)+'</span></dt><dd>'+esc(Y[t])+'</dd>').join('')+'</dl>':'')+(WIFE.includes(p.id)?'<p class="jobs none">Ingen egen yrkestitel i folkräkningen. Gifta kvinnor fördes oftast in som hustru utan yrke, även om de arbetade på gården.</p>':'')+'<ul>'+p.f.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(p.sib?'<p class="sib">'+esc(p.sib)+'</p>':'')+'<div class="src">'+(p.oral?'<span class="oral">Källa: muntlig uppgift från familjen</span>':'')+p.s.map(k=>'<a href="'+esc(S[k].u)+'" target="_blank" rel="noopener">'+esc(S[k].t.split(':')[0])+' ↗</a>').join('')+'</div></article>').join('');
+document.getElementById('gloss').innerHTML=Object.entries(Y).map(([t,d])=>'<div><b>'+esc(t)+'</b>'+esc(d)+'</div>').join('');
+document.getElementById('srclist').innerHTML=Object.values(S).map(s=>'<li><a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.t)+' ↗</a><small>'+esc(s.d)+'</small></li>').join('');
+
+}
+</script>
+</body>
+</html>
