@@ -17,7 +17,7 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{scope:'
 const bin=fetch('app.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});bin.catch(()=>{});
 /* app.bin = 12 byte iv + sidan krypterad med AES-GCM. Nyckeln till den är i sin tur låst med lösenordet */
 async function starta(nyckel){let d;try{d=new Uint8Array(await bin)}catch(e){throw new Error('nät')}const k=await crypto.subtle.importKey('raw',nyckel,'AES-GCM',false,['decrypt']);
-const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12)},k,d.subarray(12)));document.open();document.write(html);document.close()}
+const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12)},k,d.subarray(12)));/* delningen i appen använder samma nyckel */window.LJUDNYCKEL=till64(nyckel);document.open();document.write(html);document.close()}
 async function lasUpp(losen){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(losen.normalize('NFKC').trim()),'PBKDF2',false,['deriveKey']);
 const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(LAS.salt),iterations:LAS.varv},m,{name:'AES-GCM',length:256},false,['decrypt']);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(LAS.iv)},k,b64(LAS.nyckel)))}
 const NAT='Kunde inte hämta appen. Kontrollera nätet och försök igen.',fraga=()=>{$('ruta').hidden=false;$('installera').hidden=true;$('form').hidden=false};
