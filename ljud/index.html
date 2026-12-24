@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ljudredigeraren</title><meta name="robots" content="noindex"><meta name="theme-color" content="#111111">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Ljud">
+<title>Boda sound</title><meta name="robots" content="noindex"><meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Boda sound">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="icon" href="ikon-192.png">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111;color:#eee;font:17px/1.45 system-ui}
 main{width:min(360px,calc(100vw - 48px));display:grid;gap:14px}img{width:88px;height:88px;border-radius:20px}h1{font-size:24px;margin:0}p,ol{margin:0;color:#ccc}ol{padding-left:22px}li{margin:6px 0}
 form{display:grid;gap:12px}input[type=password],input[type=text]{font-size:18px;padding:13px;border-radius:10px;border:1px solid #666;background:#1d1d1f;color:#fff;width:100%;box-sizing:border-box}
 button{font-size:18px;font-weight:600;padding:13px;border-radius:10px;border:0;background:#1f6cc0;color:#fff}button:disabled{opacity:.6}button.lank{background:none;color:#8cc4ff;font-weight:400;font-size:16px;padding:6px}label.vis{font-size:15px;color:#bbb}#fel{color:#ff9d8a;min-height:1.4em}[hidden]{display:none!important}</style></head><body>
-<main id="ruta" hidden><img src="ikon-192.png" alt=""><h1>Ljudredigeraren</h1>
+<main id="ruta" hidden><img src="ikon-192.png" alt=""><h1>Boda sound</h1>
 <div id="installera" hidden><p>Lägg appen på hemskärmen, så fungerar den utan internet:</p><ol><li>Tryck på dela-knappen i Safari.</li><li>Välj <b>Lägg till på hemskärmen</b>.</li><li>Öppna appen från ikonen och skriv lösenordet där.</li></ol><button type="button" class="lank" id="anda">Öppna här i webbläsaren ändå</button></div>
 <form id="form" hidden><label for="losen">Skriv lösenordet. Det behövs bara en gång på den här enheten.</label><input type="text" name="username" autocomplete="username" value="ljud" hidden><input type="password" id="losen" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
 <label class="vis"><input type="checkbox" id="vis"> Visa lösenordet</label><button id="oppna">Öppna</button></form><p id="fel" role="alert"></p></main>

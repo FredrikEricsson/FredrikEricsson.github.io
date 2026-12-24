@@ -1,2 +1,2 @@
-{"name":"Ljudredigeraren","short_name":"Ljud","lang":"sv","id":"./","start_url":"./","scope":"./","display":"standalone","background_color":"#111111","theme_color":"#111111",
+{"name":"Boda sound","short_name":"Boda sound","lang":"sv","id":"./","start_url":"./","scope":"./","display":"standalone","background_color":"#111111","theme_color":"#111111",
 "icons":[{"src":"ikon-192.png","sizes":"192x192","type":"image/png"},{"src":"ikon-512.png","sizes":"512x512","type":"image/png"},{"src":"ikon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
