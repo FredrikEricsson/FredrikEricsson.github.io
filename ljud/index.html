@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ljudredigeraren</title><meta name="robots" content="noindex"><meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Ljud">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="icon" href="ikon-192.png">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111;color:#eee;font:17px/1.45 system-ui}
+main{width:min(360px,calc(100vw - 48px));display:grid;gap:14px}img{width:88px;height:88px;border-radius:20px}h1{font-size:24px;margin:0}p,ol{margin:0;color:#ccc}ol{padding-left:22px}li{margin:6px 0}
+form{display:grid;gap:12px}input[type=password],input[type=text]{font-size:18px;padding:13px;border-radius:10px;border:1px solid #666;background:#1d1d1f;color:#fff;width:100%;box-sizing:border-box}
+button{font-size:18px;font-weight:600;padding:13px;border-radius:10px;border:0;background:#1f6cc0;color:#fff}button:disabled{opacity:.6}button.lank{background:none;color:#8cc4ff;font-weight:400;font-size:16px;padding:6px}label.vis{font-size:15px;color:#bbb}#fel{color:#ff9d8a;min-height:1.4em}[hidden]{display:none!important}</style></head><body>
+<main id="ruta" hidden><img src="ikon-192.png" alt=""><h1>Ljudredigeraren</h1>
+<div id="installera" hidden><p>Lägg appen på hemskärmen, så fungerar den utan internet:</p><ol><li>Tryck på dela-knappen i Safari.</li><li>Välj <b>Lägg till på hemskärmen</b>.</li><li>Öppna appen från ikonen och skriv lösenordet där.</li></ol><button type="button" class="lank" id="anda">Öppna här i webbläsaren ändå</button></div>
+<form id="form" hidden><label for="losen">Skriv lösenordet. Det behövs bara en gång på den här enheten.</label><input type="text" name="username" autocomplete="username" value="ljud" hidden><input type="password" id="losen" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+<label class="vis"><input type="checkbox" id="vis"> Visa lösenordet</label><button id="oppna">Öppna</button></form><p id="fel" role="alert"></p></main>
+<script>(()=>{const LAS={"salt":"mV6QBU38Ers77lVu/7ADAw==","varv":1000000,"iv":"y4J14Mug/QmUe5Bz","nyckel":"AV68dn9li882rMaJMi59WgBH6B5YUec/ea/Gwq67KcGYK+h+2ecda4Gugf8wTb7f"};
+const $=i=>document.getElementById(i),NYCK='ljud:nyckel',b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),till64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),fel=t=>{$('ruta').hidden=false;$('fel').textContent=t};
+const minns=v=>{try{if(v===undefined)return localStorage.getItem(NYCK);if(v===null)localStorage.removeItem(NYCK);else localStorage.setItem(NYCK,v)}catch(e){}return null};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});
+const bin=fetch('app.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});bin.catch(()=>{});
+/* app.bin = 12 byte iv + sidan krypterad med AES-GCM. Nyckeln till den är i sin tur låst med lösenordet */
+async function starta(nyckel){let d;try{d=new Uint8Array(await bin)}catch(e){throw new Error('nät')}const k=await crypto.subtle.importKey('raw',nyckel,'AES-GCM',false,['decrypt']);
+const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12)},k,d.subarray(12)));document.open();document.write(html);document.close()}
+async function lasUpp(losen){const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(losen.normalize('NFKC').trim()),'PBKDF2',false,['deriveKey']);
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(LAS.salt),iterations:LAS.varv},m,{name:'AES-GCM',length:256},false,['decrypt']);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(LAS.iv)},k,b64(LAS.nyckel)))}
+const NAT='Kunde inte hämta appen. Kontrollera nätet och försök igen.',fraga=()=>{$('ruta').hidden=false;$('installera').hidden=true;$('form').hidden=false};
+$('vis').onchange=e=>$('losen').type=e.target.checked?'text':'password';$('anda').onclick=()=>{fraga();$('losen').focus()};
+$('form').onsubmit=async e=>{e.preventDefault();const b=$('oppna');b.disabled=true;b.textContent='Öppnar...';fel('');let n=null;try{n=await lasUpp($('losen').value)}catch(e){fel('Fel lösenord. Försök igen.')}
+if(n){minns(till64(n));try{await starta(n);return}catch(e){fel(NAT)}}b.disabled=false;b.textContent='Öppna'};
+(async()=>{const s=minns();if(s){try{await starta(b64(s));return}catch(e){if(e.message==='nät'){fel(NAT);return}minns(null)/* lösenordet har bytts */}}
+/* på iPhone har hemskärmsappen ett eget förråd. Börja där, så att lösenordet och inspelningarna hamnar rätt från början */
+const iphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;if(iphone&&!navigator.standalone){$('ruta').hidden=false;$('installera').hidden=false}else fraga()})()})()</script></body></html>
