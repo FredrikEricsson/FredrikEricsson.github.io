@@ -1,5 +1,5 @@
 /* sparar hela appen i telefonen så att den startar utan nät. Ny version = nytt namn på förrådet */
-const V='ljud-eab4a7860184',FILER=['./','app.bin','manifest.webmanifest','ikon-180.png','ikon-192.png','ikon-512.png'];
+const V='ljud-c9b4df1f331f',FILER=['./','app.bin','manifest.webmanifest','ikon-180.png','ikon-192.png','ikon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(FILER.map(f=>new Request(f,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('ljud-')&&k!==V)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
