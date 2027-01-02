@@ -1,5 +1,5 @@
 /* sparar panelen i telefonen så att den startar utan nät. Med nät hämtas senaste versionen först */
-const V='foil-7f1dfe315e50',FILER=['./','app.bin','manifest.webmanifest','ikon-180.png','ikon-192.png','ikon-512.png'];
+const V='foil-12558b347c7c',FILER=['./','app.bin','manifest.webmanifest','ikon-180.png','ikon-192.png','ikon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(FILER.map(f=>new Request(f,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('foil-')&&k!==V)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
