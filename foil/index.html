@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="sv" data-webb><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foilpanel</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0c4a4f">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Foilpanel">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="icon" href="ikon-192.png">
+<meta name="claude:search" content="Mobile panel for a foil motor's sensor log. Graphs of speed, height, lean, turning, jolts and box humidity share one time axis, shaded by when the motor pushes, charges or rests. The viewer opens a log file, tries other limits, or uses the phone's own motion sensors live. Record and Stop buttons keep a recording on the phone. Recordings with GPS also draw the route, coloured by speed. Ride viewer, telemetry dashboard, loggpanel.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101817);--ink:light-dark(#11211f,#eaf2f0);--mut:light-dark(#56645f,#a0b0ac);--line:light-dark(#d9e0dd,#2b3836);--top:light-dark(#0c4a4f,#0a3236);--push:light-dark(#eb6834,#d95926);--charge:light-dark(#2a78d6,#3987e5);--rest:light-dark(#b9c3bf,#4a5855);--soft:light-dark(#eff3f1,#1a2523);--r0:light-dark(#8fc4c0,#2f6a6a);--r1:light-dark(#06383c,#d6fbf5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+.w{max-width:1000px;margin:auto;padding-inline:16px}
+header{background:var(--top);color:#fff;padding-block:20px 18px}
+h1{font-size:17px;font-weight:600;margin:0 0 12px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.hd h1{margin:0}
+.recb{background:#fff;color:#11211f;border:0;font-weight:600;font-variant-numeric:tabular-nums}.recb::before{content:"";width:14px;height:14px;border-radius:50%;background:#d6262b}.recb.on::before{border-radius:3px}
+.bar .recb{width:auto;padding:0 12px;font-size:15px;background:var(--soft);color:var(--ink)}
+#stage:not(.full) #recB2{display:none}
+#saved ul{list-style:none;margin:0;padding:0}#saved li{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);margin:0;padding:6px 0}#saved li button:first-child{flex:1;justify-content:flex-start;text-align:left;border:0;padding-inline:2px}
+h2{font-size:22px;line-height:1.2;margin:0 0 8px}
+#head{font-size:clamp(30px,8vw,46px);line-height:1.05;font-weight:700;margin:18px 0 6px;letter-spacing:-.01em}
+p{margin:0 0 10px;max-width:68ch}
+#sub{color:#cfe2e0;margin:0 0 14px}
+button,.btn{font:inherit;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:focus-visible,.btn:focus-within,canvas:focus-visible,input:focus-visible{outline:3px solid #f0a37f;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#0003;padding:4px;border-radius:12px;max-width:520px}
+.seg button,.seg .btn{border:0;background:none;color:#fff;padding:6px 4px;font-size:15px}
+.seg .on{background:#fff;color:#0c4a4f;font-weight:600}
+.share{display:flex;gap:2px;height:14px}.share i{border-radius:3px;min-width:3px}
+.keys{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:15px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+section{padding-block:22px}section+section{border-top:1px solid var(--line)}
+#stage{background:var(--bg);padding-top:12px}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+#now{flex:1;font-size:15px;line-height:1.3;min-height:40px;display:flex;flex-direction:column;justify-content:center}
+#now b{font-size:17px}
+.bar button{width:44px;padding:0;flex:none;font-size:20px}.bar #turn{width:auto;padding:0 12px;font-size:15px}
+#map{height:min(78vw,420px);touch-action:pan-y;background:var(--soft)}.ramp{display:flex;align-items:center;gap:8px;font-size:14px;margin:10px 0;flex-wrap:wrap}.ramp i.g{width:110px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--r0),var(--r1))}.stats{display:flex;flex-wrap:wrap;gap:4px 28px;margin:0 0 10px}.stats b{font-size:24px;line-height:1.2;display:block}
+canvas{display:block;width:100%;touch-action:pan-y;border-radius:6px;cursor:crosshair}
+#mini{height:48px;margin-top:10px;touch-action:none;cursor:grab}
+#chips{display:none}
+.hint{font-size:14px;color:var(--mut);margin:8px 0 0}
+.full{position:fixed;z-index:9;top:0;left:0;width:100dvw;height:100dvh;padding:8px 14px!important;display:flex;flex-direction:column}
+.full.rot{width:100dvh;height:100dvw;transform-origin:0 0;transform:translateX(100dvw) rotate(90deg)}
+.full .w{max-width:none;width:100%;padding:0;flex:1;display:flex;flex-direction:column}
+.full .w,.full canvas{min-height:0}.full canvas{touch-action:none}.full #plot{flex:1;height:0}.full #mini{height:32px;margin-top:6px}.full .hint{display:none}
+.full #chips{display:flex;gap:6px;overflow-x:auto;flex:none;max-width:52%}
+.full #chips button{width:auto;min-height:38px;font-size:14px;padding:0 10px}
+.full #now{white-space:nowrap;overflow:hidden}.full .bar{margin-bottom:4px}
+.full #chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#live{background:var(--soft)}
+label.r{display:grid;grid-template-columns:6em minmax(0,1fr) 5em;align-items:center;gap:10px;min-height:44px}
+label.r output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:#0f7a80}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.pri{background:#0c4a4f;color:#fff;border-color:#0c4a4f;font-weight:600}
+#ev{max-height:420px;overflow:auto;margin:0;padding:0;list-style:none}
+#ev button{width:100%;justify-content:flex-start;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 2px;background:none;display:grid;grid-template-columns:4em 7.2em minmax(0,1fr);gap:0 6px;align-items:baseline}
+#ev small{font-size:14px;color:var(--mut)}#ev span,#ev b{font-variant-numeric:tabular-nums}
+.step{display:grid;grid-template-columns:minmax(0,1fr) 44px 5em 44px;align-items:center;gap:6px;min-height:52px}
+.step button{padding:0;font-size:20px}.step output{text-align:center;font-weight:600}
+ol{padding-left:22px;margin:0 0 10px}li{margin-bottom:6px}
+.msg{padding:10px 12px;border-radius:10px;background:var(--soft);margin:10px 0}#live .msg{background:var(--bg)}
+progress{width:100%;height:12px;accent-color:#0f7a80}
+[hidden]{display:none!important}
+@media(max-width:480px){#ev button{grid-template-columns:3.4em minmax(0,1fr)}#ev small{grid-column:2}}
+</style></head><body>
+<header><div class="w">
+<div class="hd"><h1>Foilpanel</h1><button class="recb" id="recB">Spela in</button></div>
+<div class="seg" role="group" aria-label="Varifrån data kommer">
+<button id="sDemo" class="on">Exempeltur</button><button id="sLive">Mobilen nu</button>
+<label class="btn" id="sFile">Öppna logg<input type="file" id="file"></label>
+</div>
+<div id="head" role="status"></div><p id="sub"></p>
+<div class="share" id="share"></div><div class="keys" id="keys"></div>
+</div></header>
+<p class="msg w" id="err" hidden style="max-width:968px"></p>
+
+<section id="live" hidden><div class="w">
+<div class="row"><button class="pri" id="go">Starta mobilens gyro</button><button id="zero" hidden>Nollställ lutningen</button></div>
+<p id="lmsg"></p>
+<label class="r">Fart<input type="range" id="lv" min="0" max="35" step="0.5" value="20"><output id="ov"></output></label>
+<label class="r">Höjd<input type="range" id="lh" min="0" max="45" step="1" value="28"><output id="oh"></output></label>
+<label class="r" id="tiltRow">Lutning<input type="range" id="lt" min="0" max="90" step="1" value="0"><output id="ot"></output></label>
+<div class="row"><button id="auto" aria-pressed="true"></button></div>
+<p class="hint" id="fake">Fart och höjd är påhittade här, för de mäts av trycksensorerna i vattnet. Dra i dem själv eller låt farten gå upp och ner som i byig vind.</p>
+</div></section>
+
+<section id="stage"><div class="w">
+<div class="bar"><div id="now"></div><div id="chips"></div><button class="recb on" id="recB2" hidden>Stopp</button><button id="zo" aria-label="Zooma ut">−</button><button id="zi" aria-label="Zooma in">+</button><button id="turn">Liggande</button></div>
+<canvas id="plot" tabindex="0" role="img" aria-label="Grafer över alla sensorer med samma tidsaxel. Händelserna finns som lista längre ner."></canvas>
+<canvas id="mini" aria-hidden="true"></canvas>
+<p class="hint">Dra i sidled för att flytta dig, nyp för att zooma och tryck för att läsa av. Remsan längst ner är hela turen.</p>
+</div></section>
+
+<section id="mapS" hidden><div class="w"><h2>Var du åkte</h2><div class="stats" id="stats"></div>
+<canvas id="map" role="img" aria-label="Karta över turen, färgad efter fart, med knuffar och laddningar markerade"></canvas>
+<div class="ramp"><span id="rlo"></span><i class="g"></i><span id="rhi"></span><span><i class="dot" style="background:var(--push)"></i>Knuff</span><span><i class="dot" style="background:var(--charge)"></i>Laddning</span></div>
+<p class="hint">Tryck på spåret så hoppar graferna dit. Norr är uppåt. Kartan ritas bara av din fil, och ingenting skickas ut på nätet.</p></div></section>
+
+<section><div class="w"><h2 id="evh">Varje knuff och laddning</h2><ul id="ev"></ul></div></section>
+
+<section id="saved" hidden><div class="w"><h2>Sparade inspelningar</h2><ul id="savedL"></ul><p class="hint">De ligger bara i den här webbläsaren. Safari kan rensa dem om du inte öppnar sidan på ett tag.</p></div></section>
+
+<section id="lim"><div class="w"><h2>Prova andra gränser</h2>
+<p>Graferna räknas om direkt, så du ser när den skulle ha knuffat i stället. Startvärdena är gissningar tills vi har riktiga turer.</p>
+<div id="steps"></div><div class="row"><button id="reset">Tillbaka till startvärdena</button></div>
+</div></section>
+
+<section id="rec"><div class="w"><h2>Spela in en hel tur med film och GPS</h2>
+<p>Appen <a href="https://apps.apple.com/us/app/sensor-logger/id1531582925" style="color:inherit">Sensor Logger</a> kan filma och spela in gyro och GPS samtidigt, utan nät på sjön. <span id="recHint">Knappen Spela in här uppe tar bara med gyrot när sidan ligger på claude.ai.</span></p>
+<ol><li>Slå på Accelerometer, Gravity, Gyroscope, Location och Camera i appen. Välj Video och bakre kameran.</li><li>Starta inspelningen på land och låt appen ligga framme hela turen, annars slutar den filma.</li><li>Exportera som zip till Filer och välj den med Öppna logg här uppe.</li></ol>
+<p>Panelen läser också GPX-filer från klockor och träningsappar, men då bara plats och fart.</p></div></section>
+
+<section id="upd"><div class="w"><h2>Uppdatera kortet på stranden</h2>
+<div id="updOff"><p>Kortet startar ett eget wifi på land och visar den här panelen från sitt eget minne. Därför behövs inget internet när du väl är ansluten.</p>
+<ol><li>Ladda ner den nya programfilen till mobilen medan du har vanligt internet.</li><li>Ta upp foilen ur vattnet och anslut mobilen till kortets wifi.</li><li>Öppna panelen från kortet, välj programfilen och tryck Uppdatera.</li></ol>
+<p>Filväljaren visas här först när panelen öppnas från kortet. Kortets program är inte skrivet än.</p></div>
+<div id="updOn" hidden><p id="ver"></p>
+<div class="row"><label class="btn">Välj programfil<input type="file" id="bin" accept=".bin,application/octet-stream"></label><button class="pri" id="send" disabled>Uppdatera</button></div>
+<progress id="prog" max="1" value="0" hidden></progress><p class="msg" id="umsg" role="status">Ingen fil vald.</p></div>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),sv=(n,d=0)=>n.toFixed(d).replace('.',',').replace('-','−');
+const mmss=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const CH={fart:['Fart','km/h',1,0,30],hojd:['Brädans höjd över vattnet','cm',0,0,40],lut:['Lutning','°',0,0,60],svang:['Svänghastighet','°/s',0,0,60],stot:['Stöt','g',1,0,3],fukt:['Fukt i lådan','%',0],ptryck:['Tryck i lådan','hPa',1],vtemp:['Vattentemperatur','°C',1]};
+const SHORT={fart:'Fart',hojd:'Höjd',lut:'Lutning',svang:'Sväng',stot:'Stöt',fukt:'Fukt',ptryck:'Tryck',vtemp:'Vatten'};
+const COL=['--rest','--push','--charge'];
+const START={push:13,stop:16,charge:27};
+let th={...START};try{const s=JSON.parse(localStorage.foilTh||'{}');for(const k in START)if(isFinite(s[k])&&s[k]!==null)th[k]=+s[k]}catch(e){}
+
+/* Reglerna: samma logik för exempeltur, loggfil och mobilen live. */
+class Rules{
+  constructor(){this.m=0;this.why='';this.fly=0;this.tax=0;this.fast=0;this.on=0;this.lock=0;this.spent=false}
+  step(v,h,tilt,turn,g,dt){
+    const crash=tilt>50||g>3.5,hard=(tilt>20&&turn>25)||tilt>40;
+    this.lock=crash?5:Math.max(0,this.lock-dt);
+    this.tax=h<5?this.tax+dt:0;
+    this.fly=h>8&&!hard&&!this.lock?this.fly+dt:(h>5&&!hard&&!this.lock?this.fly:0);
+    this.fast=v>th.charge&&h>5?this.fast+dt:0;
+    if(v>th.stop)this.spent=false;
+    const rest=w=>{this.m=0;this.why=w};
+    if(this.lock)rest('krasch eller hård stöt');
+    else if(this.m==1){this.on+=dt;
+      if(hard)rest('du svänger och lutar');else if(this.tax>=1)rest('brädan ligger på vattnet');
+      else if(v>th.stop)rest('farten är tillbaka');else if(this.on>=10){this.spent=true;rest('den har knuffat i 10 sekunder')}}
+    else if(this.m==2){if(v<th.charge-3||h<5)rest('farten räcker inte för att ladda');else if(tilt>40)rest('du lutar mycket')}
+    else{
+      if(this.fly>=4&&v<th.push&&!this.spent){this.m=1;this.on=0;this.why='farten föll under '+th.push+' km/h'}
+      else if(this.fast>=1.5){this.m=2;this.why='farten gick över '+th.charge+' km/h'}
+      else if(hard)this.why='du svänger och lutar';
+      else if(h<5)this.why='brädan ligger på vattnet';
+      else if(v>=th.push)this.why='farten räcker';
+      else if(this.fly<4)this.why='väntar på 4 sekunder stadig flygning';
+    }
+    return this.m;
+  }
+}
+const blank=(keys,o={})=>({t:[],ch:Object.fromEntries(keys.map(k=>[k,[]])),m:[],why:[],runs:[],motor:0,...o});
+function addRun(d,i){const r=d.runs,l=r[r.length-1];if(!l||l.m!==d.m[i]){if(l){l.b=d.t[i];l.end=d.why[i]}r.push({m:d.m[i],a:d.t[i],b:d.t[i],why:d.why[i],end:''})}else l.b=d.t[i]}
+function judge(d){
+  d.runs=[];
+  if(!d.motor){const R=new Rules,c=d.ch,z=[];
+    let up=false; /* utan djupgivare gissas flygning från farten */
+    for(let i=0;i<d.t.length;i++){const g=k=>c[k]?c[k][i]:0,dt=i?Math.min(1,d.t[i]-d.t[i-1]):.1;
+      up=up?g('fart')>9:g('fart')>15;d.m[i]=R.step(g('fart'),c.hojd?g('hojd'):up?30:0,g('lut'),Math.abs(g('svang')),g('stot'),dt);d.why[i]=R.why}}
+  for(let i=0;i<d.t.length;i++)addRun(d,i);
+  return d;
+}
+function demo(){
+  const K=[[0,4,0,2,3,0],[40,8,0,3,3,0],[56,17,24,3,4,0],[90,21,30,5,5,0],[104,12,27,4,4,0],[111,12,26,4,4,0],[118,18,29,5,5,0],[150,29,32,7,6,0],[190,30,33,7,5,0],[206,22,30,5,6,0],[214,18,28,30,42,0],[222,16,26,31,44,0],[226,15,26,5,6,0],[236,11.8,26,4,4,0],[248,11,24,4,4,0],[256,9,0,4,4,0],[290,8,0,3,6,0],[306,18,26,4,5,0],[340,28.5,31,6,5,0],[385,29,32,6,5,0],[402,20,29,5,5,0],[414,11.8,27,4,4,0],[418,11.9,27,6,8,0],[421,12,27,29,48,0],[428,14,26,30,46,0],[433,19,28,5,5,0],[470,24,31,6,5,0],[478,23,30,8,8,0],[480,12,5,78,95,3.6],[483,3,0,70,20,.8],[500,2,0,12,10,0],[540,7,0,4,5,0],[560,18,25,4,5,0],[590,28.5,31,6,6,0],[622,29,32,6,5,0],[640,15,28,5,5,0],[648,12,27,4,4,0],[652,12,27,4,4,0],[655,10,1,4,4,0],[690,5,0,3,4,0]];
+  let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647-.5,d=blank(Object.keys(CH),{name:'demo'});let n=0,j=0;
+  for(let i=0;i<=6900;i++){const t=i/10;while(j<K.length-2&&t>=K[j+1][0])j++;
+    const A=K[j],B=K[j+1],u=Math.min(1,(t-A[0])/(B[0]-A[0])),e=u*u*(3-2*u),f=k=>A[k]+(B[k]-A[k])*e;n=n*.93+rnd()*.3;
+    const v=Math.max(0,f(1)+n*.7),h=Math.max(0,f(2)+(f(2)>4?Math.sin(t*.9)*1.6+n:rnd()));
+    const o={fart:v,hojd:h,lut:Math.max(0,f(3)+Math.sin(t*1.3)*1.5+n),svang:Math.max(0,f(4)+Math.sin(t*.7)*3+n*3),stot:Math.max(0,.08+f(5)+Math.abs(rnd())*(h<4?.5:.18)),fukt:41+t/250+rnd()*.3,ptryck:1016.2+t/900+rnd()*.15,vtemp:17.4+Math.sin(t/120)*.25+rnd()*.05};
+    d.t.push(t);for(const k in o)d.ch[k].push(o[k])}
+  const H=[[0,80],[206,84],[226,262],[412,258],[431,438],[478,446],[560,440],[622,430],[636,255],[690,250]];let x=0,y=0,q=0;d.lat=[];d.lon=[];
+  for(let i=0;i<d.t.length;i++){const t=d.t[i];while(q<H.length-2&&t>=H[q+1][0])q++;const u=(t-H[q][0])/(H[q+1][0]-H[q][0]),a=(H[q][1]+(H[q+1][1]-H[q][1])*u+Math.sin(t/17)*9)*Math.PI/180,v=d.ch.fart[i]/36;x+=Math.sin(a)*v;y+=Math.cos(a)*v;d.lat.push(y/111195);d.lon.push(x/111195)}
+  return d;
+}
+/* Spår från mobilen: P = [{t,lat,lon,v}] i sekunder och m/s, v kan saknas. Allt läggs på 10 värden per sekund. */
+const metres=(a,b)=>{const k=Math.PI/180,x=(b.lon-a.lon)*k*Math.cos((a.lat+b.lat)/2*k),y=(b.lat-a.lat)*k;return Math.hypot(x,y)*6371000};
+function track(P,extra,name){
+  P=P.filter(p=>isFinite(p.t)&&isFinite(p.lat)&&isFinite(p.lon)).sort((a,b)=>a.t-b.t).filter((p,i,a)=>!i||p.t>a[i-1].t);
+  if(P.length<2)throw Error('Inspelningen saknar GPS. Kolla att Location var påslaget och att appen fick läsa din plats.');
+  P.forEach((p,i)=>{if(!(p.v>=0)){const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)];p.s=metres(a,b)/(b.t-a.t)}else p.s=p.v});
+  const t0=P[0].t,N=Math.floor((P[P.length-1].t-t0)*10);if(N>1e6)throw Error('Inspelningen är längre än ett dygn. Dela upp den.');
+  const d=blank(['fart',...Object.keys(extra)],{name,lat:[],lon:[],gps:true});let j=0;
+  for(let i=0;i<=N;i++){const t=t0+i/10;while(j<P.length-2&&t>=P[j+1].t)j++;const a=P[j],b=P[j+1],u=Math.min(1,(t-a.t)/(b.t-a.t)),f=k=>a[k]+(b[k]-a[k])*u;
+    d.t.push(i/10);d.ch.fart.push(f('s')*3.6);d.lat.push(f('lat'));d.lon.push(f('lon'));for(const k in extra)d.ch[k].push(extra[k](t))}
+  return d;
+}
+function gpx(txt){
+  const X=new DOMParser().parseFromString(txt,'application/xml'),P=[...X.getElementsByTagNameNS('*','trkpt')].map(e=>{const q=e.getElementsByTagNameNS('*','time')[0];return{t:q?Date.parse(q.textContent)/1000:NaN,lat:+e.getAttribute('lat'),lon:+e.getAttribute('lon')}});
+  return track(P,{},'gpx');
+}
+/* Zip läses i bitar direkt från filen, så att en lång film i samma zip aldrig laddas in. */
+async function zipList(f){
+  const n=Math.min(f.size,65557),v=new DataView(await f.slice(f.size-n).arrayBuffer());let e=n-22;while(e>=0&&v.getUint32(e,true)!=0x06054b50)e--;
+  if(e<0)throw Error('Zip-filen är trasig eller inte färdigsparad.');
+  let size=v.getUint32(e+12,true),off=v.getUint32(e+16,true);
+  if(off==0xffffffff||size==0xffffffff){if(e<20||v.getUint32(e-20,true)!=0x07064b50)throw Error('Zip-filen går inte att läsa.');const o=Number(v.getBigUint64(e-12,true)),z=new DataView(await f.slice(o,o+56).arrayBuffer());size=Number(z.getBigUint64(40,true));off=Number(z.getBigUint64(48,true))}
+  const d=new DataView(await f.slice(off,off+size).arrayBuffer()),out=[];let p=0;
+  while(p+46<=d.byteLength&&d.getUint32(p,true)==0x02014b50){const nl=d.getUint16(p+28,true),xl=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),name=new TextDecoder().decode(new Uint8Array(d.buffer,p+46,nl));
+    let cs=d.getUint32(p+20,true),us=d.getUint32(p+24,true),lo=d.getUint32(p+42,true);
+    for(let x=p+46+nl,e2=x+xl;x+4<=e2;){const id=d.getUint16(x,true),l=d.getUint16(x+2,true);if(id==1){let q=x+4;if(us==0xffffffff){us=Number(d.getBigUint64(q,true));q+=8}if(cs==0xffffffff){cs=Number(d.getBigUint64(q,true));q+=8}if(lo==0xffffffff)lo=Number(d.getBigUint64(q,true))}x+=4+l}
+    out.push({name:name.split('/').pop(),m:d.getUint16(p+10,true),cs,lo});p+=46+nl+xl+cl}
+  return out;
+}
+async function zipRows(f,e,cb){
+  const h=new DataView(await f.slice(e.lo,e.lo+30).arrayBuffer()),a=e.lo+30+h.getUint16(26,true)+h.getUint16(28,true);let st=f.slice(a,a+e.cs).stream();
+  if(e.m==8)st=st.pipeThrough(new DecompressionStream('deflate-raw'));else if(e.m)throw Error('Zip-filen är packad på ett sätt som panelen inte kan läsa.');
+  const rd=st.getReader(),td=new TextDecoder;let rest='',H=null;
+  const line=l=>{l=l.trim();if(!l)return;const c=l.split(',');if(!H){H={};c.forEach((x,i)=>H[x.replace(/"/g,'').trim()]=i);return}cb(k=>H[k]===undefined||c[H[k]]===''?NaN:+c[H[k]])};
+  for(;;){const{done,value}=await rd.read();if(done)break;const L=(rest+td.decode(value,{stream:true})).split('\n');rest=L.pop();L.forEach(line)}line(rest);
+}
+async function phoneZip(f){
+  const L=await zipList(f),has=n=>L.find(e=>e.name.toLowerCase()==n+'.csv');
+  if(!has('location'))throw Error('Zip-filen saknar Location.csv. Slå på Location i Sensor Logger före nästa tur.');
+  const P=[];await zipRows(f,has('location'),g=>{const q=g('horizontalAccuracy');if(!(q<0||q>50))P.push({t:g('seconds_elapsed'),lat:g('latitude'),lon:g('longitude'),v:g('speed')})});
+  const G=[],W=[],A=[],bin=(B,fn)=>g=>{const i=Math.round(g('seconds_elapsed')*10);if(i>=0&&i<1e6){const v=[g('x'),g('y'),g('z')];if(v.every(isFinite))B[i]=fn(B[i],v)}},avg=(o,v)=>o?[o[0]+v[0],o[1]+v[1],o[2]+v[2],o[3]+1]:[...v,1];
+  /* Telefonen skickar med gamla positioner från före start. Bara den senaste av dem behålls, som läget vid start. */
+  P.sort((a,b)=>a.t-b.t);let old=0;while(old<P.length-1&&P[old+1].t<=0)old++;P.splice(0,old);if(P.length&&P[0].t<0)P[0].t=0;
+  const ex={},at=(B,t)=>{const i=Math.round(t*10);for(let k=0;k<6;k++)if(B[i-k])return B[i-k]};
+  if(has('gravity'))await zipRows(f,has('gravity'),bin(G,avg));
+  if(has('gyroscope'))await zipRows(f,has('gyroscope'),bin(W,avg));
+  if(has('accelerometer'))await zipRows(f,has('accelerometer'),bin(A,(o,v)=>Math.max(o||0,Math.hypot(...v)/9.80665)));
+  const slut=Math.max(G.length,A.length)/10-.1,sist=P[P.length-1];if(sist&&slut>sist.t)P.push({...sist,t:Math.min(slut,sist.t+5)});
+  if(G.length){ /* rakt läge = medelriktningen medan du har fart */
+    const sp=track(P.map(p=>({...p})),{},'x'),t0=Math.min(...P.slice(0,20).map(p=>p.t)),fast=[0,0,0],all=[0,0,0];
+    G.forEach((g,i)=>{const n=norm(g.slice(0,3)),v=sp.ch.fart[Math.round(i-t0*10)]||0;for(let k=0;k<3;k++){all[k]+=n[k];if(v>10)fast[k]+=n[k]}});
+    const ref=norm(Math.hypot(...fast)>50?fast:all);
+    ex.lut=t=>{const g=at(G,t);return g?ang(ref,norm(g.slice(0,3))):0};
+    if(W.length)ex.svang=t=>{const g=at(G,t),w=at(W,t);if(!g||!w)return 0;const n=norm(g.slice(0,3));return Math.abs((w[0]*n[0]+w[1]*n[1]+w[2]*n[2])/w[3])*180/Math.PI};
+  }
+  if(A.length)ex.stot=t=>at(A,t)||0;
+  return track(P,ex,'mobil');
+}
+function parse(txt){
+  const L=txt.split(/\r?\n/).filter(x=>x.trim()),meta={};
+  while(L[0]&&L[0][0]=='#'){for(const m of L.shift().matchAll(/(\w+)=(\S+)/g))meta[m[1]]=m[2]}
+  if(!L.length)throw Error('Filen är tom.');
+  const sep=L[0].includes(';')?';':',',H=L.shift().split(sep).map(x=>x.trim().toLowerCase());
+  const ti=H.indexOf('t'),keys=Object.keys(CH).filter(k=>H.includes(k));
+  if(ti<0||!keys.includes('fart'))throw Error('Det här ser inte ut som en logg från foilen. Första raden ska ha kolumnerna t och fart.');
+  const d=blank(keys,{motor:+meta.motor||0,name:'log',meta}),ix=keys.map(k=>H.indexOf(k)),mi=H.indexOf('lage'),num=x=>sep==';'?+String(x).replace(',','.'):+x;let skip=0;
+  if(d.motor&&mi<0)throw Error('Loggen säger att motorn var med, men kolumnen lage saknas.');
+  let last=-1;
+  for(const l of L){const c=l.split(sep),t=c[ti]===''?NaN:num(c[ti]),vals=ix.map(i=>c[i]===undefined||c[i]===''?NaN:num(c[i]));
+    if(!isFinite(t)||t<=last||vals.some(x=>!isFinite(x))){skip++;continue}
+    last=t;d.t.push(t);keys.forEach((k,i)=>d.ch[k].push(vals[i]));if(d.motor){const m=+c[mi];d.m.push(m==1||m==2?m:0);d.why.push('')}}
+  if(d.t.length<2)throw Error('Loggen har inga läsbara rader.');
+  const t0=d.t[0];d.t=d.t.map(t=>t-t0);d.skip=skip;return d;
+}
+
+/* Karta utan bakgrund: spåret i meter, norr uppåt */
+let MP=null;
+function mapPrep(){const on=!!(D.lat&&D.lat.length>1);$('mapS').hidden=!on;if(!on)return;
+  const k=Math.cos(D.lat[0]*Math.PI/180)*111195;D.X=D.lon.map(x=>(x-D.lon[0])*k);D.Y=D.lat.map(y=>(y-D.lat[0])*111195);
+  let km=0,mx=0;for(let i=1;i<D.t.length;i++){km+=Math.hypot(D.X[i]-D.X[i-1],D.Y[i]-D.Y[i-1]);mx=Math.max(mx,D.ch.fart[i])}
+  const c=(a,b)=>{const s=document.createElement('span'),e=document.createElement('b');e.textContent=a;s.append(e,b);return s};
+  $('stats').replaceChildren(c(sv(km/1000,1)+' km','Sträcka'),c(sv(mx,1)+' km/h','Toppfart'));$('rlo').textContent='0';$('rhi').textContent=sv(mx)+' km/h';D.mx=mx||1;
+  const mm=a=>a.reduce((o,x)=>[Math.min(o[0],x),Math.max(o[1],x)],[1/0,-1/0]);D.bx=mm(D.X);D.by=mm(D.Y)}
+function mapPaint(){
+  if($('mapS').hidden)return;const [g,w,h]=size($('map')),pad=26,W=D.bx[1]-D.bx[0],H=D.by[1]-D.by[0],s=Math.min((w-2*pad)/Math.max(W,20),(h-2*pad-10)/Math.max(H,20));
+  const X=x=>w/2+(x-(D.bx[0]+D.bx[1])/2)*s,Y=y=>h/2-5-(y-(D.by[0]+D.by[1])/2)*s;MP={X,Y};
+  g.lineCap=g.lineJoin='round';
+  const st=Math.max(1,Math.floor(D.t.length/4000)),seg=(a,b)=>{g.beginPath();g.moveTo(X(D.X[a]),Y(D.Y[a]));for(let i=a+1;i<b;i+=st)g.lineTo(X(D.X[i]),Y(D.Y[i]));g.lineTo(X(D.X[b]),Y(D.Y[b]));g.stroke()};
+  for(const r of D.runs)if(r.m){g.strokeStyle=C[COL[r.m]];g.lineWidth=11;g.globalAlpha=.8;seg(idx(r.a),idx(r.b))}g.globalAlpha=1;
+  const P=q=>C[q].match(/[\d.]+/g).map(Number),a=P('--r0'),b=P('--r1');g.lineWidth=3.5;const last=D.t.length-1,hop=st*5;
+  for(let i=0;i<last;i+=hop){const u=Math.min(1,D.ch.fart[i]/D.mx);g.strokeStyle='rgb('+[0,1,2].map(k=>Math.round(a[k]+(b[k]-a[k])*u))+')';seg(i,Math.min(last,i+hop))}
+  const F='13px "Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif';g.font=F;g.fillStyle=C['--ink'];
+  const dot=(i,rad,fill)=>{g.beginPath();g.arc(X(D.X[i]),Y(D.Y[i]),rad,0,7);g.fillStyle=fill;g.fill();g.lineWidth=2.5;g.strokeStyle=C['--ink'];g.stroke()};
+  dot(0,4,C['--bg']);g.fillStyle=C['--ink'];g.fillText('Start',Math.min(w-38,X(D.X[0])+8),Y(D.Y[0])-8);dot(idx(cur),8,C['--bg']);
+  const m=[10,20,50,100,200,500,1000,2000,5000,10000].find(m=>m*s>50)||20000;g.strokeStyle=C['--ink'];g.lineWidth=2;g.beginPath();g.moveTo(12,h-16);g.lineTo(12,h-10);g.lineTo(12+m*s,h-10);g.lineTo(12+m*s,h-16);g.stroke();g.fillStyle=C['--ink'];g.fillText(m<1000?m+' m':m/1000+' km',18,h-16);
+}
+/* Ritning */
+let D,view=[0,60],cur=0,full=false,rot=false,pick=['fart','hojd','lut'],queued=false;
+const idx=t=>{let a=0,b=D.t.length-1;while(a<b){const m=(a+b)>>1;D.t[m]<t?a=m+1:b=m}return a};
+const end=()=>D.t.length?D.t[D.t.length-1]:0;
+const size=c=>{const w=c.clientWidth,h=c.clientHeight,r=Math.min(3,devicePixelRatio||1);if(c.width!=Math.round(w*r)||c.height!=Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return[g,w,h]};
+/* light-dark() går inte att läsa direkt ur en variabel, så färgen löses via ett element. */
+const probe=document.createElement('i');probe.hidden=true;document.body.append(probe);
+let C={};const colors=()=>{for(const k of['--bg','--ink','--mut','--line','--push','--charge','--rest','--soft','--r0','--r1']){probe.style.color='var('+k+')';C[k]=getComputedStyle(probe).color}};
+const draw=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;paint();mapPaint()})}};
+function range(k){const c=CH[k],a=D.ch[k];if(D.rg&&D.rg[k]&&D.rg[k][2]==a.length)return D.rg[k];
+  let lo=Infinity,hi=-Infinity;for(const x of a){if(x<lo)lo=x;if(x>hi)hi=x}if(!a.length)lo=hi=0;
+  if(c[4]!==undefined){lo=Math.min(c[3],lo);hi=Math.max(c[4],Math.ceil(hi/10)*10*(k=='stot'?0:1),hi)}else{const m=(lo+hi)/2,s=Math.max(4,(hi-lo)*1.3);lo=Math.floor(m-s/2);hi=Math.ceil(m+s/2)}
+  (D.rg=D.rg||{})[k]=[lo,hi,a.length];return D.rg[k]}
+const GL=40;
+function trace(g,a,X,Y,w,i0,i1){g.beginPath();const per=(i1-i0)/w;
+  if(per<2)for(let i=i0;i<=i1;i++){const x=X(D.t[i]);i==i0?g.moveTo(x,Y(a[i])):g.lineTo(x,Y(a[i]))}
+  else for(let p=0;p<w;p++){const s=i0+Math.floor(p*per),e=Math.min(i1,i0+Math.floor((p+1)*per));let lo=a[s],hi=a[s];for(let i=s;i<=e;i++){if(a[i]<lo)lo=a[i];if(a[i]>hi)hi=a[i]}const x=X(D.t[s]);p?g.lineTo(x,Y(lo)):g.moveTo(x,Y(lo));g.lineTo(x,Y(hi))}
+  g.stroke()}
+function paint(){
+  if(!D.t.length)return;
+  const keys=Object.keys(D.ch).filter(k=>!full||pick.includes(k));
+  if(!full)$('plot').style.height=(44+keys.length*92)+'px';else $('plot').style.height='';
+  const [g,w,h]=size($('plot')),[a,b]=view,X=t=>GL+(t-a)/(b-a)*(w-GL),F='13px "Avenir Next",Avenir,"Segoe UI",Roboto,system-ui,sans-serif',FB='600 '+F;
+  const top=20,bot=h-22,sh=(bot-top)/keys.length,i0=Math.max(0,idx(a)-1),i1=Math.min(D.t.length-1,idx(b)+1);
+  const names=D.motor?['Vilar','Knuffar','Laddar']:['Vila','Knuff','Laddning'];
+  g.save();g.beginPath();g.rect(GL,0,w-GL,h);g.clip();
+  for(const r of D.runs){if(r.b<a||r.a>b)continue;const x=X(Math.max(a,r.a)),x2=X(Math.min(b,r.b)),c=C[COL[r.m]];
+    g.fillStyle=c;g.fillRect(x,0,Math.max(1.5,x2-x-1),5);
+    if(r.m){g.globalAlpha=.17;g.fillRect(x,top-2,Math.max(1.5,x2-x),bot-top+2);g.globalAlpha=1}
+    g.font=FB;g.fillStyle=C['--ink'];if(x2-x>g.measureText(names[r.m]).width+8)g.fillText(names[r.m],x+3,17)}
+  g.restore();
+  const ci=idx(cur);
+  keys.forEach((k,n)=>{const y0=top+n*sh,pt=y0+24,pb=y0+sh-5,[lo,hi]=range(k),Y=v=>pb-(v-lo)/(hi-lo)*(pb-pt),c=CH[k],u=(c[1]=='°'?'':' ')+c[1];
+    g.lineWidth=1;g.strokeStyle=C['--line'];g.font=F;g.textAlign='right';
+    for(const v of[lo,hi]){const y=Math.round(Y(v))+.5;g.beginPath();g.moveTo(GL,y);g.lineTo(w,y);g.stroke();g.fillStyle=C['--mut'];g.fillText(sv(v),GL-6,y+(v==hi?9:2))}
+    g.save();g.beginPath();g.rect(GL,y0,w-GL,sh);g.clip();
+    if(k=='fart'&&!D.motor){g.setLineDash([5,4]);g.lineWidth=1.5;for(const[v,cc]of[[th.push,'--push'],[th.charge,'--charge']]){g.strokeStyle=C[cc];g.beginPath();g.moveTo(GL,Y(v));g.lineTo(w,Y(v));g.stroke()}g.setLineDash([])}
+    g.strokeStyle=C['--ink'];g.lineWidth=2;g.lineJoin='round';trace(g,D.ch[k],X,Y,Math.round(w-GL),i0,i1);
+    if(cur>=a&&cur<=b){g.beginPath();g.arc(X(cur),Y(D.ch[k][ci]),5,0,7);g.fillStyle=C['--ink'];g.fill();g.lineWidth=2;g.strokeStyle=C['--bg'];g.stroke()}
+    g.restore();
+    g.textAlign='left';const val=sv(D.ch[k][ci],c[2])+u;g.font=F;const lw=g.measureText(c[0]).width;g.font=FB;const vw=g.measureText(val).width;
+    g.fillStyle=C['--bg'];g.globalAlpha=.8;g.fillRect(GL+1,y0+3,lw+vw+16,18);g.globalAlpha=1;
+    g.font=F;g.fillStyle=C['--mut'];g.fillText(c[0],GL+5,y0+17);g.font=FB;g.fillStyle=C['--ink'];g.fillText(val,GL+12+lw,y0+17);
+  });
+  if(cur>=a&&cur<=b){g.globalAlpha=.55;g.fillStyle=C['--ink'];g.fillRect(X(cur)-.5,top-2,1,bot-top+2);g.globalAlpha=1}
+  g.font=F;g.fillStyle=C['--mut'];const st=[1,2,5,10,15,30,60,120,300,600,900,1800].find(s=>(w-GL)/((b-a)/s)>62)||3600;
+  g.textAlign='center';for(let t=Math.ceil(a/st)*st;t<=b;t+=st){const x=X(t);if(x<GL+14||x>w-16)continue;g.fillText(mmss(t),x,h-6)}g.textAlign='left';
+  /* hela turen */
+  const [q,mw,mh]=size($('mini')),E=Math.max(end(),1),x=t=>t/E*mw;q.fillStyle=C['--soft'];q.fillRect(0,0,mw,mh);
+  for(const r of D.runs)if(r.m){q.fillStyle=C[COL[r.m]];q.fillRect(x(r.a),mh-8,Math.max(2,x(r.b)-x(r.a)),8)}
+  const fr=range('fart');q.strokeStyle=C['--mut'];q.lineWidth=1.5;trace(q,D.ch.fart,x,v=>mh-12-(v-fr[0])/(fr[1]-fr[0])*(mh-16),Math.round(mw),0,D.t.length-1);
+  q.strokeStyle=C['--ink'];q.lineWidth=2;const wx=Math.max(1,x(Math.max(0,a)));q.strokeRect(wx,1,Math.max(6,Math.min(mw-1,x(b))-wx),mh-2);
+  const s=$('now');s.replaceChildren();const B=document.createElement('b'),m=D.m[ci],W=document.createElement('span');
+  B.textContent=mmss(D.t[ci])+'  '+(D.motor||live?['Vilar','Knuffar','Laddar'][m]:['Vilar','Skulle ha knuffat','Skulle ha laddat'][m]);W.textContent=D.why[ci]?D.why[ci][0].toUpperCase()+D.why[ci].slice(1):'';s.append(B,W);
+}
+const clampView=()=>{const E=Math.max(end(),10);let s=Math.min(Math.max(view[1]-view[0],5),E),a=Math.min(Math.max(0,view[0]),E-s);view=[a,a+s]};
+const setCur=t=>{cur=Math.min(end(),Math.max(0,t));draw()};
+const zoom=(f,at=(view[0]+view[1])/2)=>{if(live)return;view=[at-(at-view[0])*f,at+(view[1]-at)*f];clampView();draw()};
+const jump=(t,len=0)=>{const s=Math.max(len*2.5,30);view=[t-s*.3,t+s*.7];clampView();setCur(t)};
+
+/* Gester. I vriden helskärm byter x och y plats. */
+const pt=(e,c)=>{const r=c.getBoundingClientRect();return rot?e.clientY-r.top:e.clientX-r.left};
+{const P=new Map,c=$('plot');let moved=false,pd=0;
+const tAt=x=>view[0]+(x-GL)/(c.clientWidth-GL)*(view[1]-view[0]);
+c.addEventListener('pointerdown',e=>{P.set(e.pointerId,pt(e,c));if(P.size==1)moved=false;else{const v=[...P.values()];pd=Math.abs(v[0]-v[1]);moved=true}try{c.setPointerCapture(e.pointerId)}catch(x){}});
+c.addEventListener('pointermove',e=>{const x=pt(e,c);if(!P.has(e.pointerId)){if(e.pointerType=='mouse'&&!live)setCur(tAt(x));return}
+  const o=P.get(e.pointerId);if(live)return;
+  if(P.size==2){P.set(e.pointerId,x);const v=[...P.values()],n=Math.abs(v[0]-v[1]);if(pd>8&&n>8)zoom(pd/n,tAt((v[0]+v[1])/2));pd=n;return}
+  if(!moved&&Math.abs(x-o)<7)return;moved=true;P.set(e.pointerId,x);const d=(o-x)/(c.clientWidth-GL)*(view[1]-view[0]);view=[view[0]+d,view[1]+d];clampView();draw()});
+c.addEventListener('pointerup',e=>{if(P.delete(e.pointerId)&&!moved&&!live)setCur(tAt(pt(e,c)))});
+c.addEventListener('pointercancel',e=>P.delete(e.pointerId));
+c.addEventListener('keydown',e=>{const s=(view[1]-view[0])/50;if(live)return;if(e.key=='ArrowRight'||e.key=='ArrowLeft'){e.preventDefault();cur+=e.key=='ArrowRight'?s:-s;setCur(cur);if(cur<view[0]||cur>view[1]){const l=view[1]-view[0];view=[cur-l/2,cur+l/2];clampView()}}else if(e.key=='+')zoom(.6);else if(e.key=='-')zoom(1.7)});
+const m=$('mini');let on=false;const mv=e=>{if(!on||live)return;const t=pt(e,m)/m.clientWidth*end(),l=view[1]-view[0];view=[t-l/2,t+l/2];clampView();draw()};
+m.addEventListener('pointerdown',e=>{on=true;try{m.setPointerCapture(e.pointerId)}catch(x){}mv(e)});m.addEventListener('pointermove',mv);for(const x of['pointerup','pointercancel'])m.addEventListener(x,()=>on=false);
+$('map').addEventListener('click',e=>{if(!MP)return;const b=$('map').getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let k=0,q=1/0;D.X.forEach((v,i)=>{const z=Math.hypot(MP.X(v)-x,MP.Y(D.Y[i])-y);if(z<q){q=z;k=i}});if(q<40)jump(D.t[k])});}
+$('zi').onclick=()=>zoom(.55);$('zo').onclick=()=>zoom(1.8);
+
+/* Liggande läge: följer mobilen, eller knappen om mobilens rotation är låst. */
+const flat=matchMedia('(orientation:landscape) and (max-height:520px)');
+function setFull(f){full=f;rot=f&&innerHeight>innerWidth;$('stage').classList.toggle('full',f);$('stage').classList.toggle('rot',rot);document.body.classList.toggle('lock',f);$('turn').textContent=f?'Stäng':'Liggande';chips();draw()}
+$('turn').onclick=()=>setFull(!full);
+flat.addEventListener('change',()=>setFull(flat.matches));
+addEventListener('resize',()=>{if(full)setFull(true);draw()});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&full)setFull(false)});
+function chips(){$('chips').replaceChildren(...Object.keys(D.ch).map(k=>{const b=document.createElement('button');b.textContent=SHORT[k];b.setAttribute('aria-pressed',pick.includes(k));b.onclick=()=>{if(pick.includes(k)){if(pick.length>1)pick=pick.filter(x=>x!=k)}else pick=[...pick,k].slice(-3);chips();draw()};return b}))}
+
+/* Rubrik, andelar och händelser */
+function summary(){
+  const S=[0,0,0],N=[0,0,0];for(const r of D.runs){S[r.m]+=r.b-r.a;N[r.m]++}
+  const T=S[0]+S[1]+S[2]||1,w=D.motor?'knuffade':'skulle ha knuffat',g=n=>n==1?'en gång':n+' gånger';
+  if(!live)$('head').textContent='Den '+w+' '+g(N[1]);
+  const words=D.motor?['Vilade','Knuffade','Laddade']:['Vila','Knuff','Laddning'];
+  $('share').replaceChildren(...[1,2,0].filter(m=>S[m]).map(m=>{const i=document.createElement('i');i.style.cssText=`flex:${S[m]/T} 1 0;background:${m?`var(${COL[m]})`:'#ffffff66'}`;return i}));
+  $('keys').replaceChildren(...[1,2,0].map(m=>{const s=document.createElement('span'),d=document.createElement('i');d.className='dot';d.style.background=m?`var(${COL[m]})`:'#ffffff66';s.append(d,words[m]+' '+mmss(S[m])+' min');return s}));
+  const ev=D.runs.filter(r=>r.m);
+  $('ev').replaceChildren(...ev.map(r=>{const li=document.createElement('li'),b=document.createElement('button'),t=document.createElement('span'),n=document.createElement('b'),s=document.createElement('small'),d=document.createElement('i');
+    d.className='dot';d.style.background=`var(${COL[r.m]})`;t.textContent=mmss(r.a);n.append(d,(r.m==1?'Knuff ':'Laddn. ')+(r.b-r.a<60?sv(r.b-r.a)+' s':mmss(r.b-r.a)));
+    s.textContent=r.why?'Började när '+r.why+'.'+(r.end?' Slutade: '+r.end+'.':''):'';b.append(t,n,s);
+    b.onclick=()=>{if(live)return;jump(r.a,r.b-r.a);$('stage').scrollIntoView({block:'start'})};li.append(b);return li}));
+  if(!ev.length){const li=document.createElement('li');li.textContent=live?'Inga händelser än.':'Inga knuffar eller laddningar med de här gränserna.';$('ev').append(li)}
+}
+function show(d,keep){D=judge(d);$('lim').hidden=!!d.motor;if(!keep){view=[0,Math.min(end(),150)];const r=D.runs.find(r=>r.m==1);r?jump(r.a+2,24):setCur(0)}mapPrep();summary();chips();draw()}
+const sel=i=>{for(const b of['sDemo','sLive','sFile'])$(b).classList.toggle('on',b==i);$('live').hidden=i!='sLive';$('err').hidden=true};
+const fail=m=>{$('err').textContent=m;$('err').hidden=false};
+function toDemo(){if(live&&live.rec)return stopRec();endLive();sel('sDemo');$('sub').textContent='Påhittad tur på 11 minuter, för att visa hur panelen fungerar. Testlådan har ingen motor, så färgerna visar när den skulle ha gjort något.';show(demo())}
+$('sDemo').onclick=toDemo;
+async function openFile(f){
+  if(live&&live.rec)await stopRec();
+  const h=new Uint8Array(await f.slice(0,4).arrayBuffer());let d;
+  if(h[0]==0x50&&h[1]==0x4B){$('sub').textContent='Läser '+f.name+' …';d=await phoneZip(f)}
+  else{if(f.size>2e8)throw Error('Filen är för stor för att vara en logg.');const x=await f.text();if(!/<gpx[\s>]/i.test(x.slice(0,3000)))return openText(x,f.name);d=gpx(x)}
+  endLive();sel('sFile');show(d);
+  $('sub').textContent=f.name+', '+mmss(end())+' min. Farten kommer från mobilens GPS. Höjden saknas, så panelen gissar att du flyger när farten har gått över 15 km/h och tills den faller under 9.'+(d.ch.lut?'':' Lutning finns inte i filen, så knuffar stoppas inte av svängar.');
+}
+function openText(txt,name){const d=parse(txt);endLive();sel('sFile');$('sub').textContent=name+', '+mmss(d.t[d.t.length-1])+' min'+(d.skip?'. Oläsbara rader som hoppades över: '+d.skip:'')+(d.motor?'.':'. Ingen motor med, så färgerna visar när den skulle ha gjort något.');show(d)}
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const was=$('sub').textContent;$('err').hidden=true;try{await openFile(f)}catch(x){$('sub').textContent=was;fail(x.message)}};
+
+/* Gränser */
+const LIM=[['push','Knuffa under',5,20],['stop','Sluta knuffa över',6,25],['charge','Ladda över',18,40]];
+function steps(){$('steps').replaceChildren(...LIM.map(([k,n,lo,hi])=>{const d=document.createElement('div');d.className='step';const s=document.createElement('span'),o=document.createElement('output');s.textContent=n;o.textContent=th[k]+' km/h';
+  const mk=(c,dv)=>{const b=document.createElement('button');b.id='th-'+k+(dv<0?'-ned':'-upp');b.textContent=c;b.setAttribute('aria-label',n+(dv<0?', minska':', öka'));b.onclick=()=>{th[k]=Math.min(hi,Math.max(lo,th[k]+dv));if(k=='push')th.stop=Math.max(th.stop,th.push+1);if(k=='stop')th.push=Math.min(th.push,th.stop-1);saveTh();$(b.id).focus()};return b};
+  d.append(s,mk('−',-1),o,mk('+',1));return d}))}
+function saveTh(){try{localStorage.foilTh=JSON.stringify(th)}catch(e){}steps();if(live)summary();else show(D,true)}
+$('reset').onclick=()=>{th={...START};saveTh()};
+
+/* Mobilen live. Lutning räknas som vinkeln mellan tyngdkraften nu och vid nollställning,
+   så det spelar ingen roll hur mobilen hålls. */
+let live=null,motionOK=false,G=null,ref=null,turnR=0,peak=0,lastG=null,lastT=0,perms=null,pst='';
+const IN_CARD=location.protocol=='http:',WEB=document.documentElement.dataset.webb!==undefined;
+if(WEB)$('recHint').textContent='Ska du inte filma räcker knappen Spela in här uppe. Den tar med gyro, GPS och fart.';
+if(window.claude&&claude.use)claude.use('permissions').then(async p=>{perms=p;if(p)try{pst=await p.state('motion')}catch(e){}}).catch(()=>{});
+const norm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},ang=(a,b)=>Math.acos(Math.min(1,Math.max(-1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])))*180/Math.PI;
+function onMotion(e){
+  const I=e.accelerationIncludingGravity;if(!I||I.x==null)return;
+  const A=e.acceleration&&e.acceleration.x!=null?e.acceleration:null,now=e.timeStamp/1000,dt=Math.min(.2,now-lastT||.016);lastT=now;
+  let g=A?[I.x-A.x,I.y-A.y,I.z-A.z]:G?G.map((x,i)=>x*.9+[I.x,I.y,I.z][i]*.1):[I.x,I.y,I.z];
+  G=g;const n=norm(g);if(!ref)ref=n;
+  const a=A?Math.hypot(A.x,A.y,A.z):Math.abs(Math.hypot(I.x,I.y,I.z)-9.81);peak=Math.max(peak,a/9.81);
+  /* Mobiler namnger gyrots axlar olika. Total rotation minus lutningsändringen ger svängen ändå. */
+  if(lastG&&e.rotationRate&&e.rotationRate.alpha!=null){const r=e.rotationRate,w=Math.hypot(r.alpha,r.beta,r.gamma),l=ang(lastG,n)/dt,y=Math.sqrt(Math.max(0,w*w-l*l));turnR+=(y-turnR)*Math.min(1,dt/.25)}
+  lastG=n;motionOK=true;
+}
+const gust=t=>{const K=[[0,20],[8,20],[16,11],[27,11],[34,29],[43,29.5],[50,20]];t%=50;let j=0;while(t>=K[j+1][0])j++;const u=(t-K[j][0])/(K[j+1][0]-K[j][0]);return K[j][1]+(K[j+1][1]-K[j][1])*u*u*(3-2*u)};
+let auto=true;
+const outs=()=>{$('ov').textContent=sv(+$('lv').value,1)+' km/h';$('oh').textContent=$('lh').value+' cm';$('ot').textContent=$('lt').value+'°';$('auto').textContent=auto?'Byig vind är på':'Byig vind är av';$('auto').setAttribute('aria-pressed',auto)};
+function endLive(){if(!live)return;clearInterval(live.id);removeEventListener('devicemotion',onMotion);if(live.watch!=null)navigator.geolocation.clearWatch(live.watch);if(live.wake)live.wake.release().catch(()=>{});live=null;$('zero').hidden=true;recUI()}
+function recUI(){const on=!!(live&&live.rec);$('recB').textContent=on?'Stopp '+mmss(end()):'Spela in';$('recB').classList.toggle('on',on);$('recB2').hidden=!on}
+const LM=m=>$('lmsg').textContent=m;
+function toLive(){
+  endLive();sel('sLive');$('stage').before($('live'));motionOK=false;G=ref=lastG=null;turnR=peak=0;$('tiltRow').hidden=false;$('go').hidden=false;for(const i of['lv','lh'])$(i).closest('label').hidden=false;$('auto').hidden=$('fake').hidden=false;$('lim').hidden=false;
+  LM(pst=='unavailable'?NOAPP:'Håll mobilen som den ska sitta på masten och tryck på knappen. Tills dess styr du lutningen med reglaget.');
+  $('sub').textContent='Mobilen spelar foil. Luta den, sväng den och skaka den så ser du vad motorn skulle göra.';
+  live={id:setInterval(tick,100),rec:false,watch:null,wake:null};newRun();chips();
+}
+function newRun(){D=blank(live.watch!=null?['fart','lut','svang','stot']:['fart','hojd','lut','svang','stot'],{name:'live'});$('mapS').hidden=true;view=[0,30];cur=0;
+  Object.assign(live,{R:new Rules,t0:performance.now(),e0:Date.now(),last:0,pv:0,lastM:-1,fix:[],v:0,up:false,save:0})}
+function tick(){
+  const L=live,t=(performance.now()-L.t0)/1000,dt=Math.min(1,t-L.last),gps=L.watch!=null;if(t<=L.last)return;L.last=t;
+  if(auto&&!gps){$('lv').value=gust(t);outs()}
+  const v=gps?L.v:+$('lv').value;L.up=L.up?v>9:v>15;const h=gps?(L.up?30:0):+$('lh').value,tl=motionOK&&ref?ang(ref,lastG):+$('lt').value,tr=motionOK?turnR:Math.min(90,Math.abs(tl-L.pv)/dt*.5+(tl>20?30:0)),g=motionOK?peak:0;L.pv=tl;peak=0;
+  D.t.push(t);const o={fart:v,hojd:h,lut:tl,svang:tr,stot:g};for(const k in D.ch)D.ch[k].push(o[k]);
+  D.m.push(L.R.step(v,h,tl,tr,g,dt));D.why.push(L.R.why);addRun(D,D.t.length-1);
+  $('head').textContent=['Vilar','Knuffar','Laddar'][L.R.m];view=[Math.max(0,t-30),Math.max(30,t)];cur=t;draw();
+  if(L.R.m!==L.lastM||D.t.length%10==0){L.lastM=L.R.m;summary();recUI()}
+  if(L.rec){if(t-L.save>15){L.save=t;keep()}if(t>10800)stopRec()}else if(t>1800)newRun();
+}
+/* Inspelning. GPS används när webbläsaren släpper fram den. På claude.ai är den spärrad. */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const tryGps=()=>new Promise(ok=>{const L=live;if(!navigator.geolocation)return ok(false);let got=false,w;const no=()=>{if(got)return;got=true;if(w!=null)navigator.geolocation.clearWatch(w);ok(false)};
+  setTimeout(no,20000);
+  w=navigator.geolocation.watchPosition(p=>{const c=p.coords;if(live!==L)return;if(!(c.accuracy<=50))return;const q={e:p.timestamp,lat:c.latitude,lon:c.longitude,v:c.speed==null?NaN:c.speed};
+    if(L.fix){const a=L.fix[L.fix.length-1];if(q.v>=0)L.v=q.v*3.6;else if(a&&q.e>a.e)L.v=metres(a,q)/(q.e-a.e)*3600;L.fix.push(q)}
+    if(!got){got=true;L.watch=w;ok(true)}},e=>{if(!got)no()},{enableHighAccuracy:true,maximumAge:0})});
+const wake=async()=>{try{if(live&&live.rec)live.wake=await navigator.wakeLock.request('screen')}catch(e){}};
+let recId=0,busy=false;
+async function startRec(){
+  if(busy)return;busy=true;$('recB').disabled=true;
+  try{if(!live)toLive();
+    if(!motionOK&&!await startMotion())return;
+    if(!live)return;LM('Letar efter GPS …');$('recB').textContent='Letar GPS …';const gps=await tryGps();if(!live)return;
+    for(const i of['lv','lh'])$(i).closest('label').hidden=gps;$('auto').hidden=$('fake').hidden=gps;
+    ref=lastG;live.rec=true;recId=Date.now();newRun();chips();wake();recUI();
+    LM('');$('sub').textContent=(gps?'Spelar in gyro, GPS och fart. Låt sidan vara framme och skärmen vara tänd.':'Spelar in mobilens gyro. '+(WEB?'Ingen GPS hittades. Kolla att Safari får läsa din plats och att du är utomhus. Fart':'GPS är spärrad på den här sidan, så fart')+' och höjd är påhittade. Låt sidan vara framme.');
+  }finally{busy=false;$('recB').disabled=false;recUI()}
+}
+function result(){ /* det som spelats in, som en vanlig logg */
+  const P=live?live.fix.map(f=>({t:(f.e-live.e0)/1000,lat:f.lat,lon:f.lon,v:f.v})):[];
+  if(live&&live.watch!=null&&P.length>=5){const S=D,ex={};for(const k of['lut','svang','stot'])ex[k]=t=>S.ch[k][Math.max(0,lower(S.t,t))];try{return track(P,ex,'inspelning')}catch(e){}}
+  return{t:D.t.slice(),ch:Object.fromEntries(Object.entries(D.ch).map(([k,a])=>[k,a.slice()])),m:[],why:[],runs:[],motor:0,name:'inspelning'};
+}
+const lower=(T,t)=>{let a=0,b=T.length-1;while(a<b){const m=(a+b)>>1;T[m]<t?a=m+1:b=m}return a};
+const recText=d=>mmss(d.t[d.t.length-1])+' min. Gyrot är mobilens. '+(d.lat?'Farten kommer från GPS. Höjden saknas, så panelen gissar när du flyger.':'Fart och höjd är påhittade.');
+async function stopRec(){
+  if(!live||!live.rec)return;const d=result(),id=recId;endLive();
+  if(d.t.length<2){toDemo();return}
+  sel('sFile');$('sub').textContent='Inspelning, '+recText(d);show(d);setCur(0);view=[0,Math.max(10,Math.min(end(),60))];clampView();draw();
+  if(!await store(id,d))fail('Inspelningen kunde inte sparas i webbläsaren. Den finns kvar så länge sidan är öppen.');else savedList();
+}
+const keep=()=>store(recId,result());
+$('recB').onclick=()=>live&&live.rec?stopRec():startRec();$('recB2').onclick=stopRec;
+document.addEventListener('visibilitychange',()=>{if(!live||!live.rec)return;if(document.hidden)keep();else wake()});
+/* Sparas i webbläsarens egen databas, aldrig på nätet. */
+const idb=(mode,fn)=>new Promise((ok,no)=>{const q=indexedDB.open('foilpanel',1);q.onupgradeneeded=()=>q.result.createObjectStore('turer',{keyPath:'id'});q.onerror=()=>no(q.error);q.onsuccess=()=>{const x=q.result.transaction('turer',mode),a=fn(x.objectStore('turer'));x.oncomplete=()=>{q.result.close();ok(a&&a.result)};x.onerror=x.onabort=()=>{q.result.close();no(x.error)}}});
+const store=async(id,d)=>{try{await idb('readwrite',s=>s.put({id,len:d.t[d.t.length-1],gps:!!d.lat,t:d.t,ch:d.ch,lat:d.lat,lon:d.lon}));return true}catch(e){return false}};
+async function savedList(){let L=[];try{L=await idb('readonly',s=>s.getAll())}catch(e){}
+  $('saved').hidden=!L.length;
+  $('savedL').replaceChildren(...L.sort((a,b)=>b.id-a.id).map(x=>{const li=document.createElement('li'),o=document.createElement('button'),k=document.createElement('button');
+    o.textContent=new Date(x.id).toLocaleString('sv-SE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+', '+mmss(x.len)+' min'+(x.gps?', med GPS':'');
+    o.onclick=()=>{endLive();const d=blank([],{name:'inspelning',t:x.t,ch:x.ch});if(x.lat){d.lat=x.lat;d.lon=x.lon}sel('sFile');$('sub').textContent=o.textContent+'. '+recText(d).replace(/^\S+ min\. /,'');show(d);scrollTo(0,0)};
+    k.textContent='Ta bort';k.onclick=async()=>{if(k.textContent=='Ta bort'){k.textContent='Säker?';setTimeout(()=>k.textContent='Ta bort',4000);return}try{await idb('readwrite',s=>s.delete(x.id))}catch(e){}savedList()};
+    li.append(o,k);return li}))}
+const NOAPP=WEB?'Sidan får ingen signal från mobilens gyro. Öppna den i Safari på mobilen. Här kan du luta med reglaget i stället.':'Claude-appen släpper inte fram mobilens gyro till sidor. Öppna den här sidan i Safari och logga in på claude.ai där, så fungerar det. Här kan du luta med reglaget i stället.';
+$('sLive').onclick=()=>{if(!(live&&live.rec))toLive()};
+$('zero').onclick=()=>{ref=lastG};
+$('auto').onclick=()=>{auto=!auto;outs()};
+$('lv').addEventListener('input',()=>{auto=false;outs()});for(const i of['lh','lt'])$(i).addEventListener('input',outs);
+$('go').onclick=()=>startMotion();
+async function startMotion(){
+  const no=m=>{LM(m);return false};
+  if(!live)return false;
+  if(pst=='unavailable')return no(NOAPP);
+  if(typeof DeviceMotionEvent=='undefined')return no('Den här enheten har ingen gyro som sidan kan läsa. Använd reglaget.');
+  try{
+    if(perms&&pst&&pst!='granted'){LM('Svara Tillåt på frågan. Sidan laddas om, och då trycker du på knappen en gång till.');try{sessionStorage.foilLive=1}catch(e){}await perms.request(['motion']);try{pst=await perms.state('motion')}catch(e){}}
+    if(DeviceMotionEvent.requestPermission){const r=await DeviceMotionEvent.requestPermission();if(r!='granted')return no('Safari fick nej till rörelsesensorerna. Stäng fliken helt och öppna sidan igen för att få frågan på nytt.')}
+  }catch(e){return no(perms&&pst=='granted'?'Tryck på knappen en gång till, så frågar Safari om lov.':NOAPP)}
+  addEventListener('devicemotion',onMotion);LM('Väntar på mobilens sensorer …');
+  await sleep(1200);if(!live)return false;if(motionOK){LM('Mobilens gyro och accelerometer är inkopplade. Lås gärna skärmens rotation, så att bilden inte vänder när du lutar.');$('tiltRow').hidden=true;$('go').hidden=true;$('zero').hidden=false;$('stage').after($('live'));scrollTo(0,0)}else{removeEventListener('devicemotion',onMotion);LM(NOAPP)}
+  return motionOK;
+}
+
+/* När sidan kommer från kortet: hämta loggen och uppdatera programmet. */
+async function card(){
+  let s;try{const r=await fetch('/api/status',{cache:'no-store'});if(!r.ok)return;s=await r.json()}catch(e){return}
+  $('recB').hidden=true;$('sLive').textContent='Hämta turen';$('sDemo').textContent='Exempel';$('updOff').hidden=true;$('updOn').hidden=false;
+  const ver=x=>$('ver').textContent='Programmet på kortet är version '+x.version+'.';ver(s);
+  $('sLive').onclick=async()=>{sel('sLive');$('live').hidden=true;$('sub').textContent='Hämtar turen från kortet …';try{const r=await fetch('/api/log.csv',{cache:'no-store'});if(!r.ok)throw Error('Kortet har ingen sparad tur.');const x=await r.text();openText(x,'Senaste turen');sel('sLive');$('live').hidden=true}catch(e){fail(e.message=='Failed to fetch'||e.message=='Load failed'?'Tappade kontakten med kortet. Kolla att mobilen är kvar på kortets wifi.':e.message)}};
+  let f=null;const U=m=>$('umsg').textContent=m;
+  $('bin').onchange=async e=>{f=e.target.files[0]||null;e.target.value='';$('send').disabled=true;if(!f)return U('Ingen fil vald.');
+    const b=new Uint8Array(await f.slice(0,1).arrayBuffer());if(b[0]!==0xE9){f=null;return U('Det där är ingen programfil för kortet. Filen ska sluta på .bin.')}
+    if(s.max_program&&f.size>s.max_program){f=null;return U('Filen är för stor för kortet.')}
+    U(f.name+' är vald, '+sv(f.size/1e6,1)+' MB.');$('send').disabled=false};
+  $('send').onclick=()=>{$('send').disabled=true;$('prog').hidden=false;$('prog').value=0;U('Skickar. Håll mobilen nära och låt sidan vara öppen.');
+    const x=new XMLHttpRequest;x.open('POST','/api/update');x.setRequestHeader('Content-Type','application/octet-stream');x.upload.onprogress=e=>$('prog').value=e.loaded/e.total;
+    const bad=m=>{$('prog').hidden=true;$('send').disabled=false;U(m)};
+    x.onerror=()=>bad('Överföringen avbröts. Det gamla programmet är kvar. Försök igen.');
+    x.onload=async()=>{if(x.status!=200)return bad('Kortet sa nej: '+(x.responseText||x.status)+'. Det gamla programmet är kvar.');
+      U('Kortet startar om. Anslut till kortets wifi igen om mobilen tappar det.');const t0=Date.now();
+      while(Date.now()-t0<90000){await new Promise(r=>setTimeout(r,1500));try{const c=new AbortController,k=setTimeout(()=>c.abort(),3000),n=await(await fetch('/api/status',{cache:'no-store',signal:c.signal})).json();clearTimeout(k);
+        if(n.start_id===s.start_id||n.uppdatering=='provkor')continue;const o=s;s=n;ver(n);$('prog').hidden=true;
+        return U(n.uppdatering=='atergick'?'Det nya programmet klarade inte starten, så kortet gick tillbaka till version '+n.version+'.':'Klart. Version '+o.version+' är utbytt mot version '+n.version+'.')}catch(e){}}
+      bad('Kortet svarar inte. Anslut till dess wifi igen och ladda om sidan för att se vilken version som kör.')};
+    x.send(f)};
+}
+colors();steps();outs();toDemo();savedList();if(flat.matches)setFull(true);if(IN_CARD)card();
+try{if(sessionStorage.foilLive){delete sessionStorage.foilLive;toLive()}}catch(e){}
+const re=()=>{colors();draw()};matchMedia('(prefers-color-scheme:dark)').addEventListener('change',re);new MutationObserver(re).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script><script>if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(()=>{});</script>
+</body></html>
